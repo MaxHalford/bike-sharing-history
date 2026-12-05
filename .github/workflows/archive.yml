@@ -28,7 +28,7 @@ jobs:
   cities:
     runs-on: ubuntu-latest
     outputs:
-      matrix: ${{ steps.matrix.outputs.cities }}
+      batches: ${{ steps.matrix.outputs.batches }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,11 +42,13 @@ jobs:
 
       - name: Select cities
         id: matrix
+        shell: bash
         env:
           ALL_HISTORY: ${{ inputs.all_history }}
           CITY: ${{ inputs.city }}
         run: |
           if [[ -n "${CITY}" ]]; then
+            git check-ref-format "refs/heads/city/${CITY}"
             cities=$(jq -cn --arg city "${CITY}" '[ $city ]')
           elif [[ "${ALL_HISTORY}" == "true" ]]; then
             cities=$(
@@ -65,15 +67,24 @@ jobs:
           else
             cities=$(python scrape/scrape_city_branches.py --list-cities)
           fi
-          echo "cities=${cities}" >> "${GITHUB_OUTPUT}"
+          # GitHub Actions allows at most 256 jobs in a matrix.
+          batches=$(jq -c '
+            if length == 0 then []
+            else (length / 256 | ceil) as $size
+              | [range(0; length; $size) as $start | .[$start:$start + $size]]
+            end
+          ' <<< "${cities}")
+          echo "batches=${batches}" >> "${GITHUB_OUTPUT}"
 
   archive:
+    name: Archive (${{ join(matrix.batch, ', ') }})
     needs: cities
+    if: ${{ needs.cities.outputs.batches != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 8
       matrix:
-        city: ${{ fromJSON(needs.cities.outputs.matrix) }}
+        batch: ${{ fromJSON(needs.cities.outputs.batches) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -82,48 +93,53 @@ jobs:
           path: app
           fetch-depth: 1
 
-      - name: Clone city history
-        env:
-          ALL_HISTORY: ${{ inputs.all_history }}
-          CITY: ${{ matrix.city }}
-        run: |
-          until=$(date -u +%Y-%m-01)
-          # Revisit two months so one missed scheduled run heals automatically.
-          since=$(date -u --date="${until} -2 months" +%Y-%m-01)
-          args=(--single-branch --no-tags --branch "city/${CITY}")
-          if [[ "${ALL_HISTORY}" != "true" ]]; then
-            args+=(--shallow-since "${since}")
-          fi
-          git clone "${args[@]}" "https://github.com/${GITHUB_REPOSITORY}.git" history
-          echo "SINCE=${since}" >> "${GITHUB_ENV}"
-          echo "UNTIL=${until}" >> "${GITHUB_ENV}"
-
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - run: python -m pip install duckdb google-cloud-storage
 
-      - name: Build and upload
+      - name: Build and upload city archives
         env:
           ALL_HISTORY: ${{ inputs.all_history }}
+          BATCH: ${{ toJSON(matrix.batch) }}
           FORCE: ${{ inputs.force }}
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
         run: |
-          args=(
+          until=$(date -u +%Y-%m-01)
+          # Revisit two months so one missed scheduled run heals automatically.
+          since=$(date -u --date="${until} -2 months" +%Y-%m-01)
+          output_dir="${RUNNER_TEMP}/archive"
+          clone_args=(--single-branch --no-tags)
+          archive_args=(
             --repo history
-            --output-dir "${RUNNER_TEMP}/archive"
-            --until "${UNTIL}"
+            --output-dir "${output_dir}"
+            --until "${until}"
             --upload
             --delete-after-upload
           )
           if [[ "${ALL_HISTORY}" != "true" ]]; then
-            args+=(--since "${SINCE}")
+            clone_args+=(--shallow-since "${since}")
+            archive_args+=(--since "${since}")
           fi
           if [[ "${FORCE}" == "true" ]]; then
-            args+=(--force)
+            archive_args+=(--force)
           fi
-          python app/scrape/rebuild_archives.py "${args[@]}"
+
+          cities=$(jq -r '.[]' <<< "${BATCH}")
+          status=0
+          while IFS= read -r city; do
+            echo "::group::Archive ${city}"
+            if ! git clone "${clone_args[@]}" --branch "city/${city}" \
+              "https://github.com/${GITHUB_REPOSITORY}.git" history \
+              || ! python app/scrape/rebuild_archives.py "${archive_args[@]}"; then
+              printf 'Archive failed for %s\n' "${city}" >&2
+              status=1
+            fi
+            rm -rf -- history "${output_dir}"
+            echo '::endgroup::'
+          done <<< "${cities}"
+          exit "${status}"
 
   summary:
     if: ${{ always() && needs.archive.result == 'success' }}
