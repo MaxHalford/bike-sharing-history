@@ -72,13 +72,13 @@ jobs:
             cities=$(
               git ls-remote --heads origin 'refs/heads/city/*' \
                 | sed 's#.*refs/heads/city/##' \
-                | jq -R -s -c '
+                | jq -R -s -c --arg stage "${STAGE_STATIONS}" '
                     split("\n")
                     | map(select(
                         length > 0
-                        and . != "bruxelles"
-                        and . != "seville"
-                        and . != "valence"
+                        and ($stage == "true" or (
+                          . != "bruxelles" and . != "seville" and . != "valence"
+                        ))
                     ))
                   '
             )

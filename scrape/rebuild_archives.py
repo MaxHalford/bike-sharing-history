@@ -155,7 +155,7 @@ class Uploader:
 
     def should_export(self, year: int, month: int) -> bool:
         blob, existing = self.archives(year, month)
-        if existing is not None and not (existing.metadata or {}).get("source_path"):
+        if existing is not None and (existing.metadata or {}).get("source_path") != self.source_path:
             return False
         if self.can_write(blob, existing):
             return True
