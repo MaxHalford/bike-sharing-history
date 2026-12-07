@@ -10,4 +10,6 @@ The live scraper workflow in `.github/workflows/scrape.yml` is a manual fallback
 
 GitHub Actions continues to run the monthly archive workflow in `.github/workflows/archive.yml`. It can also be started manually when an archive needs to be rebuilt.
 
-Select **Upgrade older station archives** in the Archive workflow to rebuild older station exports from Git. The default window covers the two previous months. The upgrade verifies that every published snapshot retains at least its original row count before it replaces an object.
+Run the Archive workflow with `stage_stations` to rebuild every published station month under `stations-v3`. The workflow checks snapshot row counts against the published files. Its final job checks the staged catalog against the full published catalog.
+
+After the full staged run passes, set the repository variable `STATION_ARCHIVE_PREFIX` to `stations-v3`. An ordinary Archive run then switches the archive index to that prefix. Existing file URLs retain their original format.

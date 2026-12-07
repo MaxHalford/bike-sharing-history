@@ -404,7 +404,7 @@ The git history contains station snapshots collected approximately every 12 minu
 > [!WARNING]
 > Collection and archive generation are best-effort, so missing observations should not be interpreted as proof that a system was unavailable.
 
-An easy way to query the station files is to use [DuckDB](https://duckdb.org/):
+Choose a station file in [the archive index](ARCHIVES.md). Use its public Parquet URL as `archive_url` in [DuckDB](https://duckdb.org/):
 
 ```py
 import duckdb
@@ -413,11 +413,8 @@ with duckdb.connect(":memory:") as con:
     con.execute("SET TimeZone='UTC'")
     updates = con.execute("""
         SELECT *
-        FROM read_parquet(
-            'https://storage.googleapis.com/bike-sharing-history/toulouse/jcdecaux/*/*.parquet',
-            union_by_name = true
-        )
-    """).fetch_df()
+        FROM read_parquet(?)
+    """, [archive_url]).fetch_df()
 ```
 
 Weather exports follow the same layout in the `weather-forecast-history` bucket:
@@ -434,8 +431,6 @@ with duckdb.connect(":memory:") as con:
 ```
 
 Browse monthly row counts and archive coverage in [`ARCHIVES.md`](ARCHIVES.md).
-
-New station exports include `scraped_at_utc` when Git records the provider's scrape time. `source_feature_json` preserves the full station feature from Git. `source_snapshot_metadata_json` preserves snapshot fields such as feed timestamps. Use `union_by_name = true` when reading months that mix archive schemas.
 
 ### Example: build a custom archive from git
 

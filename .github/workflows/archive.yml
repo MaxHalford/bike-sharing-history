@@ -17,8 +17,8 @@ on:
         required: false
         default: false
         type: boolean
-      upgrade_stations:
-        description: Upgrade older station archives after checking snapshot counts
+      stage_stations:
+        description: Stage a complete station archive under the new schema
         required: false
         default: false
         type: boolean
@@ -28,6 +28,13 @@ on:
 permissions:
   actions: read
   contents: write
+
+concurrency:
+  group: archive-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  STATION_ARCHIVE_PREFIX: ${{ vars.STATION_ARCHIVE_PREFIX }}
 
 jobs:
   cities:
@@ -49,9 +56,15 @@ jobs:
         id: matrix
         shell: bash
         env:
-          ALL_HISTORY: ${{ inputs.all_history }}
+          ALL_HISTORY: ${{ inputs.all_history || inputs.stage_stations }}
           CITY: ${{ inputs.city }}
+          FORCE: ${{ inputs.force }}
+          STAGE_STATIONS: ${{ inputs.stage_stations }}
         run: |
+          if [[ "${STAGE_STATIONS}" == "true" && "${FORCE}" == "true" ]]; then
+            echo 'Staging compares against the published archive and does not take force.' >&2
+            exit 1
+          fi
           if [[ -n "${CITY}" ]]; then
             git check-ref-format "refs/heads/city/${CITY}"
             cities=$(jq -cn --arg city "${CITY}" '[ $city ]')
@@ -106,10 +119,10 @@ jobs:
 
       - name: Build and upload city archives
         env:
-          ALL_HISTORY: ${{ inputs.all_history }}
+          ALL_HISTORY: ${{ inputs.all_history || inputs.stage_stations }}
           BATCH: ${{ toJSON(matrix.batch) }}
           FORCE: ${{ inputs.force }}
-          UPGRADE_STATIONS: ${{ inputs.upgrade_stations }}
+          STAGE_STATIONS: ${{ inputs.stage_stations }}
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
         run: |
           until=$(date -u +%Y-%m-01)
@@ -131,8 +144,10 @@ jobs:
           if [[ "${FORCE}" == "true" ]]; then
             archive_args+=(--force)
           fi
-          if [[ "${UPGRADE_STATIONS}" == "true" ]]; then
-            archive_args+=(--upgrade-stations)
+          if [[ "${STAGE_STATIONS}" == "true" ]]; then
+            archive_args+=(--stage-stations)
+          else
+            archive_args+=(--station-prefix "${STATION_ARCHIVE_PREFIX}")
           fi
 
           cities=$(jq -r '.[]' <<< "${BATCH}")
@@ -150,8 +165,32 @@ jobs:
           done <<< "${cities}"
           exit "${status}"
 
+  verify-staged-stations:
+    if: ${{ inputs.stage_stations && inputs.city == '' && needs.archive.result == 'success' }}
+    needs: archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - run: python -m pip install "duckdb>=1.4" google-cloud-storage requests
+
+      - name: Recover station archives outside the current branch history
+        env:
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python scrape/rebuild_archives.py --output-dir "${RUNNER_TEMP}/detached" \
+            --upload --stage-stations --stage-detached-stations
+
+      - run: python scrape/update_archive_summary.py --verify-station-upgrade
+
   summary:
-    if: ${{ always() && needs.archive.result == 'success' }}
+    if: ${{ always() && needs.archive.result == 'success' && !inputs.stage_stations }}
     needs: archive
     runs-on: ubuntu-latest
     concurrency:
@@ -169,7 +208,7 @@ jobs:
       - run: python -m pip install "duckdb>=1.4" requests
 
       - name: Update archive summary
-        run: python scrape/update_archive_summary.py
+        run: python scrape/update_archive_summary.py --prefix "${STATION_ARCHIVE_PREFIX}"
 
       - name: Commit summary if changed
         run: |

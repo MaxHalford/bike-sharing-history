@@ -21,9 +21,11 @@ import duckdb
 
 UTC = dt.timezone.utc
 TEMPORARY_GZIP_LEVEL = 1
+STATION_SCHEMA_VERSION = "3"
+STATION_UPGRADE_PREFIX = "stations-v3"
 encode_json = json.JSONEncoder(ensure_ascii=False, separators=(",", ":")).encode
 
-CANONICAL_STATION_COLUMNS = {
+LEGACY_STATION_COLUMNS = {
     "city": "VARCHAR",
     "provider": "VARCHAR",
     "station_id": "VARCHAR",
@@ -44,6 +46,12 @@ CANONICAL_STATION_COLUMNS = {
     "committed_at_utc": "TIMESTAMPTZ",
     "git_commit": "VARCHAR",
     "source_path": "VARCHAR",
+}
+
+CANONICAL_STATION_COLUMNS = {
+    **LEGACY_STATION_COLUMNS,
+    "num_vehicles_available": "BIGINT",
+    "num_vehicles_disabled": "BIGINT",
     "scraped_at_utc": "TIMESTAMPTZ",
     "source_feature_json": "VARCHAR",
     "source_snapshot_metadata_json": "VARCHAR",
@@ -260,6 +268,19 @@ def canonical_station_to_row(
     properties = feature.get("properties", {})
     coordinates = feature.get("geometry", {}).get("coordinates", [None, None])
     # YouBike's available_spaces counts bikes. empty_spaces counts open docks.
+    bikes_available = as_integer(
+        first(
+            properties,
+            "num_bikes_available",
+            "available_bikes",
+            "numBikesAvailable",
+            "free_bikes",
+            "available_spaces",
+        )
+    )
+    bikes_disabled = as_integer(properties.get("num_bikes_disabled"))
+    vehicles_available = properties.get("num_vehicles_available", bikes_available)
+    vehicles_disabled = properties.get("num_vehicles_disabled", bikes_disabled)
     return {
         "city": city,
         "provider": provider,
@@ -274,17 +295,8 @@ def canonical_station_to_row(
         "capacity": as_integer(
             first(properties, "capacity", "bike_stands", "parking_spaces")
         ),
-        "num_bikes_available": as_integer(
-            first(
-                properties,
-                "num_bikes_available",
-                "available_bikes",
-                "numBikesAvailable",
-                "free_bikes",
-                "available_spaces",
-            )
-        ),
-        "num_bikes_disabled": as_integer(properties.get("num_bikes_disabled")),
+        "num_bikes_available": bikes_available,
+        "num_bikes_disabled": bikes_disabled,
         "num_docks_available": as_integer(
             first(
                 properties,
@@ -303,6 +315,8 @@ def canonical_station_to_row(
         "committed_at_utc": committed_at_utc,
         "git_commit": commit,
         "source_path": source_path,
+        "num_vehicles_available": as_integer(vehicles_available),
+        "num_vehicles_disabled": as_integer(vehicles_disabled),
         "scraped_at_utc": scraped_at_utc,
         "source_feature_json": encode_json(feature),
         "source_snapshot_metadata_json": source_snapshot_metadata_json,
@@ -408,6 +422,7 @@ def export_history(
     on_parquet: Callable[[pathlib.Path, int, int], None] | None = None,
     delete_after_callback: bool = False,
     include_month: Callable[[int, int], bool] | None = None,
+    station_columns: dict[str, str] = CANONICAL_STATION_COLUMNS,
 ) -> None:
     """Export history, using one bounded-size temporary file per month."""
     if not (repo / ".git").exists() and not (
@@ -447,7 +462,7 @@ def export_history(
         columns = (
             CANONICAL_WEATHER_COLUMNS
             if source_path.startswith("data/weather/")
-            else CANONICAL_STATION_COLUMNS
+            else station_columns
         )
         with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
             staged = pathlib.Path(temp) / destination.name

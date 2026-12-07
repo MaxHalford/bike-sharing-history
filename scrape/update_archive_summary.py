@@ -18,6 +18,7 @@ from collections.abc import Iterator
 
 import duckdb
 import utils
+from export_history import STATION_SCHEMA_VERSION, STATION_UPGRADE_PREFIX
 from systems import systems
 
 BUCKET = "bike-sharing-history"
@@ -39,7 +40,7 @@ def list_objects(prefix: str) -> Iterator[dict]:
     while True:
         query = {
             "maxResults": 1000,
-            "fields": "nextPageToken,items(name)",
+            "fields": "nextPageToken,items(name,generation,metadata)",
         }
         if prefix:
             query["prefix"] = f"{prefix}/"
@@ -73,18 +74,51 @@ def read_row_counts(urls: list[str], batch_size: int = 128) -> dict[str, int]:
     return counts
 
 
+def archive_key(name: str, prefix: str) -> str | None:
+    if prefix:
+        if not name.startswith(f"{prefix}/"):
+            return None
+        name = name.removeprefix(f"{prefix}/")
+    if name.count("/") == 3 and name.endswith(".parquet"):
+        return name
+    return None
+
+
+def verify_station_upgrade(*, check_generation: bool) -> None:
+    """Require a complete, uniform station archive before generating its index."""
+    legacy = {key: obj for obj in list_objects("") if (key := archive_key(obj["name"], ""))}
+    staged = {
+        key: obj for obj in list_objects(STATION_UPGRADE_PREFIX)
+        if (key := archive_key(obj["name"], STATION_UPGRADE_PREFIX))
+    }
+    if not legacy:
+        raise ValueError("The published station archive is empty")
+    missing = legacy.keys() - staged.keys()
+    wrong_schema = [
+        key for key, obj in staged.items()
+        if (obj.get("metadata") or {}).get("schema_version") != STATION_SCHEMA_VERSION
+    ]
+    stale = [
+        key for key in legacy.keys() & staged.keys()
+        if check_generation and (staged[key].get("metadata") or {}).get("source_generation")
+        != legacy[key]["generation"]
+    ]
+    if missing or wrong_schema or stale:
+        for reason, keys in (("missing", missing), ("wrong schema", wrong_schema), ("stale", stale)):
+            if keys:
+                print(f"{len(keys):,} archives {reason}: {', '.join(sorted(keys)[:20])}")
+        raise ValueError("The station archive upgrade is incomplete")
+    print(f"Verified {len(legacy):,} published archives under {STATION_UPGRADE_PREFIX}")
+
+
 def read_archives(prefix: str) -> list[Archive]:
-    path_prefix = f"{prefix}/" if prefix else ""
     objects = []
     for item in list_objects(prefix):
         name = item["name"]
-        if prefix and not name.startswith(path_prefix):
+        key = archive_key(name, prefix)
+        if key is None:
             continue
-        logical_name = name.removeprefix(path_prefix)
-        parts = logical_name.split("/")
-        if len(parts) != 4 or not parts[-1].endswith(".parquet"):
-            continue
-        city, provider, year, filename = parts
+        city, provider, year, filename = key.split("/")
         month_name = filename.removesuffix(".parquet")
         try:
             month_number = list(calendar.month_abbr).index(month_name)
@@ -116,7 +150,7 @@ def read_archives(prefix: str) -> list[Archive]:
 
 def system_names() -> dict[tuple[str, str], str]:
     return {
-        (utils.slugify(system.city), utils.slugify(system.provider)): (
+        (utils.canonical_city_slug(utils.slugify(system.city)), utils.slugify(system.provider)): (
             f"{system.city} — {system.provider}"
         )
         for system in systems
@@ -197,12 +231,18 @@ def update_output(output: pathlib.Path, table: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", default="")
+    parser.add_argument("--verify-station-upgrade", action="store_true")
     parser.add_argument(
         "--output", type=pathlib.Path, default=pathlib.Path("ARCHIVES.md")
     )
     args = parser.parse_args()
+    if args.verify_station_upgrade:
+        verify_station_upgrade(check_generation=True)
+        return 0
 
     prefix = args.prefix.strip("/")
+    if prefix == STATION_UPGRADE_PREFIX:
+        verify_station_upgrade(check_generation=False)
     archives = read_archives(prefix)
     if not archives:
         raise ValueError(f"No archives found under prefix {prefix!r}")
