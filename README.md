@@ -404,7 +404,7 @@ Railway collects station snapshots approximately every 10 minutes and weather sn
 > [!WARNING]
 > Collection and archive generation are best-effort, so missing observations should not be interpreted as proof that a system was unavailable.
 
-An easy way to query the station files is to use [DuckDB](https://duckdb.org/):
+Choose a station file in [the archive index](ARCHIVES.md). Use its public Parquet URL as `archive_url` in [DuckDB](https://duckdb.org/):
 
 ```py
 import duckdb
@@ -413,10 +413,8 @@ with duckdb.connect(":memory:") as con:
     con.execute("SET TimeZone='UTC'")
     updates = con.execute("""
         SELECT *
-        FROM read_parquet(
-            'https://storage.googleapis.com/bike-sharing-history/toulouse/jcdecaux/*/*.parquet'
-        )
-    """).fetch_df()
+        FROM read_parquet(?)
+    """, [archive_url]).fetch_df()
 ```
 
 Weather exports follow the same layout in the `weather-forecast-history` bucket:

@@ -1,9 +1,12 @@
+import os
 import pathlib
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest import mock
+
+import duckdb
 
 ROOT = pathlib.Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "scrape"))
@@ -73,6 +76,85 @@ class ArchivePathsTest(unittest.TestCase):
             rebuild_archives.object_name("data/weather/seville.json", 2023, 7),
             ("weather-forecast-history", "sevilla/2023/Jul.parquet"),
         )
+
+
+class ArchiveUpgradeTest(unittest.TestCase):
+    def test_upgrade_verifies_the_published_file_and_only_writes_staged_object(self) -> None:
+        published = mock.Mock(
+            generation=41,
+            metadata={"schema_version": "2", "source_path": "data/stations/example/provider.geojson"},
+        )
+        name = "example/provider/2026/Nov.parquet"
+        staged = mock.Mock(generation=None, metadata=None)
+        staged.bucket.name = rebuild_archives.STATION_BUCKET
+        staged.name = f"stations-v3/{name}"
+        client = mock.Mock()
+        client.bucket.return_value.blob.side_effect = {
+            name: published,
+            staged.name: staged,
+        }.__getitem__
+        with (
+            mock.patch.dict(os.environ, {"GCP_SERVICE_ACCOUNT_JSON": "{}"}),
+            mock.patch.object(
+                rebuild_archives.storage.Client, "from_service_account_info", return_value=client
+            ),
+            mock.patch.object(rebuild_archives, "validate_replacement") as validate,
+            tempfile.TemporaryDirectory() as work,
+        ):
+            uploader = rebuild_archives.Uploader(force=False, station_prefix="", stage_stations=True)
+            uploader.source_path = "data/stations/example/provider.geojson"
+            replacement = pathlib.Path(work) / "Nov.parquet"
+            self.assertTrue(uploader.should_export(2026, 11))
+            uploader.upload(replacement, 2026, 11)
+            previous = published.download_to_filename.call_args.args[0]
+            published.download_to_filename.assert_called_once_with(previous, if_generation_match=41)
+            validate.assert_called_once_with(previous, replacement)
+            staged.upload_from_filename.assert_called_once_with(
+                str(replacement), timeout=600, if_generation_match=0
+            )
+            published.upload_from_filename.assert_not_called()
+            self.assertEqual(staged.metadata["source_generation"], "41")
+            self.assertFalse(uploader.should_export(2026, 11))
+
+    def test_verification_rejects_missing_stale_or_mixed_files(self) -> None:
+        name = "example/provider/2026/Nov.parquet"
+        previous = {"name": name, "generation": "41"}
+        staged = {
+            "name": f"stations-v3/{name}",
+            "metadata": {"schema_version": "3", "source_generation": "41"},
+        }
+        for copies in (
+            [],
+            [{**staged, "metadata": {"schema_version": "3", "source_generation": "40"}}],
+            [{**staged, "metadata": {"schema_version": "2", "source_generation": "41"}}],
+        ):
+            with (
+                mock.patch.object(update_archive_summary, "list_objects", side_effect=[[previous], copies]),
+                self.assertRaisesRegex(ValueError, "upgrade is incomplete"),
+            ):
+                update_archive_summary.verify_station_upgrade(check_generation=True)
+        with mock.patch.object(update_archive_summary, "list_objects", side_effect=[[previous], [staged]]):
+            update_archive_summary.verify_station_upgrade(check_generation=True)
+
+    def test_upgrade_checks_each_published_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as work, duckdb.connect() as con:
+            previous = pathlib.Path(work) / "old.parquet"
+            replacement = pathlib.Path(work) / "new.parquet"
+            con.execute(
+                "COPY (SELECT unnest(?) AS git_commit) TO ? (FORMAT PARQUET)",
+                [["a", "a", "b"], str(previous)],
+            )
+            con.execute(
+                "COPY (SELECT unnest(?) AS git_commit) TO ? (FORMAT PARQUET)",
+                [["a", "b", "b"], str(replacement)],
+            )
+            with self.assertRaisesRegex(ValueError, "Snapshot a would lose rows"):
+                rebuild_archives.validate_replacement(previous, replacement)
+            con.execute(
+                "COPY (SELECT unnest(?) AS git_commit) TO ? (FORMAT PARQUET)",
+                [["a", "a", "b", "c"], str(replacement)],
+            )
+            rebuild_archives.validate_replacement(previous, replacement)
 
 
 class ArchiveSummaryTest(unittest.TestCase):

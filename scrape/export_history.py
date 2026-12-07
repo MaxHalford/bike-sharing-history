@@ -21,9 +21,11 @@ import duckdb
 
 UTC = dt.timezone.utc
 TEMPORARY_GZIP_LEVEL = 1
+STATION_SCHEMA_VERSION = "3"
+STATION_UPGRADE_PREFIX = "stations-v3"
 encode_json = json.JSONEncoder(ensure_ascii=False, separators=(",", ":")).encode
 
-CANONICAL_STATION_COLUMNS = {
+LEGACY_STATION_COLUMNS = {
     "city": "VARCHAR",
     "provider": "VARCHAR",
     "station_id": "VARCHAR",
@@ -44,6 +46,15 @@ CANONICAL_STATION_COLUMNS = {
     "committed_at_utc": "TIMESTAMPTZ",
     "git_commit": "VARCHAR",
     "source_path": "VARCHAR",
+}
+
+CANONICAL_STATION_COLUMNS = {
+    **LEGACY_STATION_COLUMNS,
+    "num_vehicles_available": "BIGINT",
+    "num_vehicles_disabled": "BIGINT",
+    "scraped_at_utc": "TIMESTAMPTZ",
+    "source_feature_json": "VARCHAR",
+    "source_snapshot_metadata_json": "VARCHAR",
 }
 
 CANONICAL_WEATHER_COLUMNS = {
@@ -187,15 +198,19 @@ def scrape_metadata_path(source_path: str) -> str:
     raise ValueError(f"Unsupported source path: {source_path}")
 
 
-def scrape_succeeded(metadata: dict[str, Any], source_path: str) -> bool:
-    """Return whether metadata records a successful fetch for *source_path*."""
+def scrape_result(metadata: dict[str, Any], source_path: str) -> dict[str, Any]:
+    """Return the scrape record that belongs to this provider or weather file."""
     parts = pathlib.PurePosixPath(source_path).parts
     if parts[:2] == ("data", "weather"):
-        return metadata.get("status") == "ok"
+        return metadata
     provider_slug = pathlib.PurePosixPath(parts[3]).stem
-    return any(
-        result.get("provider_slug") == provider_slug and result.get("status") == "ok"
-        for result in metadata.get("systems", [])
+    return next(
+        (
+            result
+            for result in metadata.get("systems", [])
+            if result.get("provider_slug") == provider_slug
+        ),
+        {},
     )
 
 
@@ -246,37 +261,50 @@ def canonical_station_to_row(
     source_path: str,
     city: str,
     provider: str,
+    scraped_at_utc: str | None = None,
+    source_snapshot_metadata_json: str = "{}",
 ) -> dict[str, Any]:
     """Map GBFS and known provider variants to one nullable public schema."""
     properties = feature.get("properties", {})
     coordinates = feature.get("geometry", {}).get("coordinates", [None, None])
+    # YouBike's available_spaces counts bikes. empty_spaces counts open docks.
+    bikes_available = as_integer(
+        first(
+            properties,
+            "num_bikes_available",
+            "available_bikes",
+            "numBikesAvailable",
+            "free_bikes",
+            "available_spaces",
+        )
+    )
+    bikes_disabled = as_integer(properties.get("num_bikes_disabled"))
+    vehicles_available = properties.get("num_vehicles_available", bikes_available)
+    vehicles_disabled = properties.get("num_vehicles_disabled", bikes_disabled)
     return {
         "city": city,
         "provider": provider,
         "station_id": as_string(
-            first(properties, "station_id", "number", "stationCode")
+            first(properties, "station_id", "number", "stationCode", "station_no", "id")
         ),
-        "name": as_string(properties.get("name")),
+        "name": as_string(first(properties, "name", "name_en", "name_tw", "name_cn")),
         "short_name": as_string(first(properties, "short_name", "stationCode")),
         "external_id": as_string(properties.get("external_id")),
         "longitude": coordinates[0] if len(coordinates) > 0 else None,
         "latitude": coordinates[1] if len(coordinates) > 1 else None,
-        "capacity": as_integer(first(properties, "capacity", "bike_stands")),
-        "num_bikes_available": as_integer(
-            first(
-                properties,
-                "num_bikes_available",
-                "available_bikes",
-                "numBikesAvailable",
-            )
+        "capacity": as_integer(
+            first(properties, "capacity", "bike_stands", "parking_spaces")
         ),
-        "num_bikes_disabled": as_integer(properties.get("num_bikes_disabled")),
+        "num_bikes_available": bikes_available,
+        "num_bikes_disabled": bikes_disabled,
         "num_docks_available": as_integer(
             first(
                 properties,
                 "num_docks_available",
                 "available_bike_stands",
                 "numDocksAvailable",
+                "empty_slots",
+                "empty_spaces",
             )
         ),
         "num_docks_disabled": as_integer(properties.get("num_docks_disabled")),
@@ -287,6 +315,11 @@ def canonical_station_to_row(
         "committed_at_utc": committed_at_utc,
         "git_commit": commit,
         "source_path": source_path,
+        "num_vehicles_available": as_integer(vehicles_available),
+        "num_vehicles_disabled": as_integer(vehicles_disabled),
+        "scraped_at_utc": scraped_at_utc,
+        "source_feature_json": encode_json(feature),
+        "source_snapshot_metadata_json": source_snapshot_metadata_json,
     }
 
 
@@ -325,33 +358,37 @@ def canonical_weather_to_rows(
 def write_parquet(
     ndjson_file: pathlib.Path,
     parquet_file: pathlib.Path,
-    columns: dict[str, str] | None = None,
+    columns: dict[str, str],
+    expected_rows: int,
 ) -> None:
     """Convert a compressed newline-delimited JSON file to Parquet."""
     source = str(ndjson_file).replace("'", "''")
     destination = str(parquet_file).replace("'", "''")
-    projection = "*"
-    if columns:
-        projection = ",\n".join(
-            f'CAST("{name}" AS {data_type}) AS "{name}"'
-            for name, data_type in columns.items()
-        )
     with duckdb.connect(":memory:") as con:
         con.execute("SET TimeZone='UTC'")
-        con.execute(f"""
+        con.execute(
+            f"""
             COPY (
-                SELECT {projection}
-                FROM read_ndjson_auto(
+                SELECT *
+                FROM read_ndjson(
                     '{source}',
-                    union_by_name = true,
-                    sample_size = -1,
+                    columns = ?,
                     maximum_object_size = 16777216
                 )
             ) TO '{destination}' (
                 FORMAT PARQUET,
                 COMPRESSION ZSTD
             )
-        """)
+            """,
+            [columns],
+        )
+        actual_rows = con.execute(
+            "SELECT num_rows FROM parquet_file_metadata(?)", [str(parquet_file)]
+        ).fetchone()[0]
+        if actual_rows != expected_rows:
+            raise ValueError(
+                f"Expected {expected_rows} rows in {parquet_file}, found {actual_rows}"
+            )
 
 
 def write_empty_parquet(parquet_file: pathlib.Path, columns: dict[str, str]) -> None:
@@ -385,6 +422,7 @@ def export_history(
     on_parquet: Callable[[pathlib.Path, int, int], None] | None = None,
     delete_after_callback: bool = False,
     include_month: Callable[[int, int], bool] | None = None,
+    station_columns: dict[str, str] = CANONICAL_STATION_COLUMNS,
 ) -> None:
     """Export history, using one bounded-size temporary file per month."""
     if not (repo / ".git").exists() and not (
@@ -421,17 +459,18 @@ def export_history(
         year, month = current_month
         destination = output_dir / str(year) / f"{dt.date(year, month, 1):%b}.parquet"
         destination.parent.mkdir(parents=True, exist_ok=True)
-        if destination.exists() and force:
-            destination.unlink()
         columns = (
             CANONICAL_WEATHER_COLUMNS
             if source_path.startswith("data/weather/")
-            else CANONICAL_STATION_COLUMNS
+            else station_columns
         )
-        if rows_in_month == 0:
-            write_empty_parquet(destination, columns)
-        else:
-            write_parquet(temporary_path, destination, columns)
+        with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+            staged = pathlib.Path(temp) / destination.name
+            if rows_in_month == 0:
+                write_empty_parquet(staged, columns)
+            else:
+                write_parquet(temporary_path, staged, columns, rows_in_month)
+            staged.replace(destination)
         temporary_path.unlink()
         print(f"Wrote {rows_in_month:,} rows to {destination}")
         if on_parquet is not None:
@@ -457,6 +496,7 @@ def export_history(
                 if skip_current_month:
                     continue
 
+                result = {}
                 metadata_path = scrape_metadata_path(source_path)
                 if metadata_path in changed_paths:
                     try:
@@ -465,10 +505,10 @@ def export_history(
                         )
                     except (FileNotFoundError, json.JSONDecodeError):
                         scrape_metadata = None
-                    if scrape_metadata is not None and not scrape_succeeded(
-                        scrape_metadata, source_path
-                    ):
-                        continue
+                    if scrape_metadata is not None:
+                        result = scrape_result(scrape_metadata, source_path)
+                        if result.get("status") != "ok":
+                            continue
 
                 try:
                     snapshot = json.loads(objects.read(f"{commit}:{source_path}"))
@@ -500,6 +540,9 @@ def export_history(
                     )
                 else:
                     committed_at_utc = committed_at.isoformat()
+                    source_snapshot_metadata_json = encode_json(
+                        {key: value for key, value in snapshot.items() if key != "features"}
+                    )
                     rows = (
                         canonical_station_to_row(
                             feature,
@@ -508,6 +551,8 @@ def export_history(
                             source_path=source_path,
                             city=canonical_city,
                             provider=canonical_provider,
+                            scraped_at_utc=result.get("finished_at"),
+                            source_snapshot_metadata_json=source_snapshot_metadata_json,
                         )
                         for feature in snapshot.get("features", [])
                     )

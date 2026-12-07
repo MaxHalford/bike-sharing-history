@@ -61,14 +61,83 @@ class CanonicalStationSchemaTest(unittest.TestCase):
         self.assertEqual(jcdecaux["num_bikes_available"], 10)
         self.assertEqual(jcdecaux["num_docks_available"], 20)
 
-    def test_only_git_observation_time_is_in_the_canonical_station_schema(self) -> None:
+    def test_provider_timestamp_is_preserved_in_source_feature(self) -> None:
         row = self.row(
             {"station_id": "1", "name": "Station", "last_reported": 1_789_000_000},
             "data/stations/example/gbfs.geojson",
         )
         self.assertEqual(row["committed_at_utc"], "2026-09-09T12:00:00+00:00")
-        self.assertNotIn("last_reported", row)
-        self.assertNotIn("updated_at_utc", row)
+        self.assertIsNone(row["scraped_at_utc"])
+        source = json.loads(row["source_feature_json"])
+        self.assertEqual(source["properties"]["last_reported"], 1_789_000_000)
+
+    def test_gbfs_vehicle_counts_preserve_the_total_and_breakdown(self) -> None:
+        properties = {
+            "station_id": "10",
+            "num_vehicles_available": 12,
+            "num_vehicles_disabled": 2,
+            "vehicle_types_available": [
+                {"vehicle_type_id": "bicycle", "count": 9},
+                {"vehicle_type_id": "scooter", "count": 3},
+            ],
+        }
+        row = self.row(properties, "data/stations/example/gbfs.geojson")
+        self.assertEqual(row["num_vehicles_available"], 12)
+        self.assertEqual(row["num_vehicles_disabled"], 2)
+        self.assertIsNone(row["num_bikes_available"])
+        self.assertEqual(json.loads(row["source_feature_json"])["properties"], properties)
+
+    def test_citybikes_and_youbike_counts_survive_parquet_export(self) -> None:
+        citybikes = {
+            "id": "00017",
+            "free_bikes": 0,
+            "empty_slots": 8,
+            "timestamp": "2026-11-14T18:00:00Z",
+            "extra": {"uid": "00001"},
+        }
+        youbike = {
+            "station_no": "00028",
+            "name_tw": "車站",
+            "parking_spaces": 20,
+            "available_spaces": 14,
+            "empty_spaces": 6,
+            "available_spaces_detail": {"yb2": 10, "eyb": 4},
+        }
+        with tempfile.TemporaryDirectory() as work:
+            source = pathlib.Path(work) / "rows.ndjson"
+            destination = pathlib.Path(work) / "stations.parquet"
+            legacy = pathlib.Path(work) / "legacy.parquet"
+            rows = [
+                self.row(citybikes, "data/stations/example/citybikes.geojson"),
+                self.row(youbike, "data/stations/example/youbike-2-0.geojson"),
+            ]
+            source.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
+            export_history.write_parquet(
+                source, destination, export_history.CANONICAL_STATION_COLUMNS, len(rows)
+            )
+            export_history.write_parquet(
+                source, legacy, export_history.LEGACY_STATION_COLUMNS, len(rows)
+            )
+            with export_history.duckdb.connect() as con:
+                observations = con.execute(
+                    """
+                    SELECT station_id, name, capacity, num_bikes_available, num_docks_available,
+                        source_feature_json
+                    FROM read_parquet(?) ORDER BY provider
+                    """,
+                    [str(destination)],
+                ).fetchall()
+                legacy_schema = con.execute(
+                    "DESCRIBE SELECT * FROM read_parquet(?)", [str(legacy)]
+                ).fetchall()
+        self.assertEqual(observations[0][:-1], ("00017", None, None, 0, 8))
+        self.assertEqual(observations[1][:-1], ("00028", "車站", 20, 14, 6))
+        self.assertEqual(json.loads(observations[0][-1])["properties"], citybikes)
+        self.assertEqual(json.loads(observations[1][-1])["properties"], youbike)
+        self.assertEqual(
+            {name: data_type for name, data_type, *_ in legacy_schema},
+            export_history.LEGACY_STATION_COLUMNS | {"committed_at_utc": "TIMESTAMP WITH TIME ZONE"},
+        )
 
     def test_until_is_an_exclusive_utc_boundary(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -230,7 +299,18 @@ class CanonicalStationSchemaTest(unittest.TestCase):
                     json.dumps(
                         {
                             "finished_at": timestamp,
-                            "systems": [{"provider_slug": "gbfs", "status": status}],
+                            "systems": [
+                                {
+                                    "provider_slug": "other",
+                                    "status": "ok",
+                                    "finished_at": timestamp,
+                                },
+                                {
+                                    "provider_slug": "gbfs",
+                                    "status": status,
+                                    "finished_at": "2026-01-01T00:00:01+00:00",
+                                },
+                            ],
                         }
                     )
                 )
@@ -269,9 +349,10 @@ class CanonicalStationSchemaTest(unittest.TestCase):
             )
             parquet = output / "2026/Jan.parquet"
             with export_history.duckdb.connect(":memory:") as con:
-                row_count, observations = con.execute(
+                con.execute("SET TimeZone='UTC'")
+                row_count, observations, scrape_time = con.execute(
                     """
-                    SELECT count(*), count(DISTINCT committed_at_utc)
+                    SELECT count(*), count(DISTINCT committed_at_utc), min(scraped_at_utc)
                     FROM read_parquet(?)
                     """,
                     [str(parquet)],
@@ -281,6 +362,7 @@ class CanonicalStationSchemaTest(unittest.TestCase):
                     [str(output / "2026/Mar.parquet")],
                 ).fetchone()[0]
         self.assertEqual((row_count, observations), (2, 2))
+        self.assertEqual(scrape_time.isoformat(), "2026-01-01T00:00:01+00:00")
         self.assertEqual(uploaded[0][1:], (2026, 1))
         self.assertEqual(march_rows, 1)
         self.assertFalse((output / "2026/Feb.parquet").exists())
