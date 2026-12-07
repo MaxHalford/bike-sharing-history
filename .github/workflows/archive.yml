@@ -17,6 +17,11 @@ on:
         required: false
         default: false
         type: boolean
+      upgrade_stations:
+        description: Upgrade older station archives after checking snapshot counts
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: "30 5 5 * *" # 5:30am UTC on the 5th of every month
 
@@ -104,6 +109,7 @@ jobs:
           ALL_HISTORY: ${{ inputs.all_history }}
           BATCH: ${{ toJSON(matrix.batch) }}
           FORCE: ${{ inputs.force }}
+          UPGRADE_STATIONS: ${{ inputs.upgrade_stations }}
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
         run: |
           until=$(date -u +%Y-%m-01)
@@ -124,6 +130,9 @@ jobs:
           fi
           if [[ "${FORCE}" == "true" ]]; then
             archive_args+=(--force)
+          fi
+          if [[ "${UPGRADE_STATIONS}" == "true" ]]; then
+            archive_args+=(--upgrade-stations)
           fi
 
           cities=$(jq -r '.[]' <<< "${BATCH}")

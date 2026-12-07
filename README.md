@@ -414,7 +414,8 @@ with duckdb.connect(":memory:") as con:
     updates = con.execute("""
         SELECT *
         FROM read_parquet(
-            'https://storage.googleapis.com/bike-sharing-history/toulouse/jcdecaux/*/*.parquet'
+            'https://storage.googleapis.com/bike-sharing-history/toulouse/jcdecaux/*/*.parquet',
+            union_by_name = true
         )
     """).fetch_df()
 ```
@@ -433,6 +434,8 @@ with duckdb.connect(":memory:") as con:
 ```
 
 Browse monthly row counts and archive coverage in [`ARCHIVES.md`](ARCHIVES.md).
+
+New station exports include `scraped_at_utc` when Git records the provider's scrape time. `source_feature_json` preserves the full station feature from Git. `source_snapshot_metadata_json` preserves snapshot fields such as feed timestamps. Use `union_by_name = true` when reading months that mix archive schemas.
 
 ### Example: build a custom archive from git
 

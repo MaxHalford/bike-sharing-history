@@ -17,14 +17,18 @@ import json
 import os
 import pathlib
 import subprocess
+import tempfile
 from collections.abc import Sequence
 
+import duckdb
 import utils
 from export_history import export_history
+from google.api_core.exceptions import NotFound
 from google.cloud import storage
 
 STATION_BUCKET = "bike-sharing-history"
 WEATHER_BUCKET = "weather-forecast-history"
+STATION_SCHEMA_VERSION = "3"
 
 
 def git_paths(repo: pathlib.Path, ref: str) -> list[str]:
@@ -83,30 +87,77 @@ def object_name(source_path: str, year: int, month: int) -> tuple[str, str]:
     return WEATHER_BUCKET, f"{city}/{year}/{month_name}.parquet"
 
 
+def validate_replacement(previous: pathlib.Path, replacement: pathlib.Path) -> None:
+    """Reject an upgrade that would remove rows from a published snapshot."""
+    with duckdb.connect() as con:
+        missing = con.execute(
+            """
+            WITH old AS (
+                SELECT git_commit, count(*) AS rows FROM read_parquet(?) GROUP BY git_commit
+            ), new AS (
+                SELECT git_commit, count(*) AS rows FROM read_parquet(?) GROUP BY git_commit
+            )
+            SELECT old.git_commit, old.rows, coalesce(new.rows, 0)
+            FROM old LEFT JOIN new USING (git_commit)
+            WHERE old.rows > coalesce(new.rows, 0)
+            LIMIT 1
+            """,
+            [str(previous), str(replacement)],
+        ).fetchone()
+    if missing:
+        commit, old_rows, new_rows = missing
+        raise ValueError(f"Snapshot {commit} would lose rows ({old_rows} to {new_rows})")
+
+
 class Uploader:
-    def __init__(self, force: bool):
+    def __init__(self, force: bool, upgrade_stations: bool = False):
         info = json.loads(os.environ["GCP_SERVICE_ACCOUNT_JSON"], strict=False)
         self.client = storage.Client.from_service_account_info(info)
         self.force = force
+        self.upgrade_stations = upgrade_stations
         self.source_path = ""
 
-    def should_export(self, year: int, month: int) -> bool:
-        bucket_name, name = object_name(self.source_path, year, month)
-        exists = self.client.bucket(bucket_name).blob(name).exists()
-        if exists and not self.force:
-            print(f"Skipped existing gs://{bucket_name}/{name}")
-            return False
-        return True
-
-    def upload(self, parquet_file: pathlib.Path, year: int, month: int) -> None:
+    def archive_blob(self, year: int, month: int) -> storage.Blob:
         bucket_name, name = object_name(self.source_path, year, month)
         blob = self.client.bucket(bucket_name).blob(name)
-        if blob.exists() and not self.force:
-            print(f"Skipped existing gs://{bucket_name}/{name}")
+        try:
+            blob.reload()
+        except NotFound:
+            pass
+        return blob
+
+    def can_write(self, blob: storage.Blob) -> bool:
+        schema_version = (blob.metadata or {}).get("schema_version")
+        return self.force or blob.generation is None or (
+            self.upgrade_stations and schema_version in {None, "1", "2"}
+        )
+
+    def should_export(self, year: int, month: int) -> bool:
+        blob = self.archive_blob(year, month)
+        if self.can_write(blob):
+            return True
+        print(f"Skipped existing gs://{blob.bucket.name}/{blob.name}")
+        return False
+
+    def upload(self, parquet_file: pathlib.Path, year: int, month: int) -> None:
+        blob = self.archive_blob(year, month)
+        if not self.can_write(blob):
+            print(f"Skipped existing gs://{blob.bucket.name}/{blob.name}")
             return
-        blob.metadata = {"schema_version": "2", "source_path": self.source_path}
-        blob.upload_from_filename(str(parquet_file), timeout=60 * 10)
-        print(f"Uploaded gs://{bucket_name}/{name}")
+        if self.upgrade_stations and blob.generation is not None:
+            with tempfile.TemporaryDirectory(dir=parquet_file.parent) as temp:
+                previous = pathlib.Path(temp) / "previous.parquet"
+                blob.download_to_filename(previous, if_generation_match=blob.generation)
+                validate_replacement(previous, parquet_file)
+
+        schema_version = (
+            STATION_SCHEMA_VERSION if blob.bucket.name == STATION_BUCKET else "2"
+        )
+        blob.metadata = {"schema_version": schema_version, "source_path": self.source_path}
+        blob.upload_from_filename(
+            str(parquet_file), timeout=60 * 10, if_generation_match=blob.generation or 0
+        )
+        print(f"Uploaded gs://{blob.bucket.name}/{blob.name}")
 
 
 def main() -> None:
@@ -124,7 +175,14 @@ def main() -> None:
         help="Bound local disk use by deleting each successfully uploaded month",
     )
     parser.add_argument("--force", action="store_true")
+    parser.add_argument(
+        "--upgrade-stations",
+        action="store_true",
+        help="Publish only station archives and safely replace older station schemas",
+    )
     args = parser.parse_args()
+    if args.upgrade_stations and (not args.upload or args.force):
+        parser.error("--upgrade-stations requires --upload and cannot be used with --force")
 
     repo = args.repo.resolve()
     available_paths = git_paths(repo, args.ref)
@@ -133,7 +191,10 @@ def main() -> None:
     if unknown:
         raise ValueError(f"Paths not found in {args.ref}: {', '.join(unknown)}")
 
-    uploader = Uploader(args.force) if args.upload else None
+    if args.upgrade_stations:
+        paths = [path for path in paths if path.startswith("data/stations/")]
+
+    uploader = Uploader(args.force, args.upgrade_stations) if args.upload else None
 
     for index, source_path in enumerate(paths, start=1):
         print(f"[{index}/{len(paths)}] Rebuilding {source_path}")
