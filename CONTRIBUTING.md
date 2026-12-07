@@ -4,7 +4,7 @@ Add or update bike-sharing systems in `scrape/systems.py`, then run the test sui
 
 ## Scheduled jobs
 
-Railway scrapes live station data every 12 minutes and weather data hourly. The container is defined by `Dockerfile` and `scripts/railway-scrape.sh`; the live Railway cron is `1,13,25,37,49 * * * *` and is mirrored in `railway.toml`.
+Railway scrapes station data every 10 minutes. The first run of each UTC hour also scrapes weather. `railway.toml` sets the schedule to `1,11,21,31,41,51 * * * *`. `Dockerfile` and `scripts/railway-scrape.sh` define the container and its entry point.
 
 The live scraper workflow in `.github/workflows/scrape.yml` is a manual fallback and must not have a schedule.
 

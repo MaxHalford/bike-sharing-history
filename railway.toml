@@ -4,6 +4,6 @@ dockerfilePath = "Dockerfile"
 
 [deploy]
 startCommand = "sh scripts/railway-scrape.sh"
-cronSchedule = "1,13,25,37,49 * * * *"
+cronSchedule = "1,11,21,31,41,51 * * * *"
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 1

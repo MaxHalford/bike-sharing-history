@@ -399,7 +399,7 @@ Each city has an independent `city/<slug>` branch containing its current files a
 
 ## Archives
 
-The git history contains station snapshots collected approximately every 12 minutes and weather snapshots collected approximately hourly. Monthly Parquet exports are stored in public GCP buckets. Archives are rebuilt from actual file changes on every city branch and use one fixed, provider-neutral schema across all cities. Provider-specific fields are nullable when they have no meaningful equivalent.
+Railway collects station snapshots approximately every 10 minutes and weather snapshots hourly. Monthly Parquet exports are stored in public GCP buckets. Archives are rebuilt from actual file changes on every city branch and use one fixed, provider-neutral schema across all cities. Provider-specific fields are nullable when they have no meaningful equivalent.
 
 > [!WARNING]
 > Collection and archive generation are best-effort, so missing observations should not be interpreted as proof that a system was unavailable.

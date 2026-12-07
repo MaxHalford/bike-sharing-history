@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
 
+# Railway can start the :01 run a few minutes late.
+case "$(date -u +%M)" in
+    0[1-9]|10) set -- ;;
+    *) set -- --skip-weather ;;
+esac
+
 : "${GITHUB_SSH_PRIVATE_KEY:?GITHUB_SSH_PRIVATE_KEY is required}"
 : "${JCDECAUX_API_KEY:?JCDECAUX_API_KEY is required}"
 
@@ -26,9 +32,4 @@ git clone \
     "$job_root/repo"
 
 cd "$job_root/repo"
-minute="$(date -u +%M)"
-case "$minute" in
-    01) set -- ;;
-    *) set -- --skip-weather ;;
-esac
 timeout --signal=TERM 10m python scrape/scrape_city_branches.py "$@"
