@@ -79,6 +79,35 @@ class ArchivePathsTest(unittest.TestCase):
 
 
 class ArchiveUpgradeTest(unittest.TestCase):
+    def test_recovery_keeps_the_published_commit_for_an_unchanged_file(self) -> None:
+        with tempfile.TemporaryDirectory() as work, duckdb.connect() as con:
+            root = pathlib.Path(work)
+            repo = root / "remote"
+            source_path = "data/stations/example/provider.geojson"
+            snapshot = repo / source_path
+            snapshot.parent.mkdir(parents=True)
+            snapshot.write_text('{"features": [{"properties": {"station_id": "001"}}]}')
+            subprocess.run(["git", "init", "--quiet", str(repo)], check=True)
+            subprocess.run(["git", "add", "."], cwd=repo, check=True)
+            identity = ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com"]
+            subprocess.run([*identity, "commit", "--quiet", "-m", "Add snapshot"], cwd=repo, check=True)
+            subprocess.run(
+                [*identity, "commit", "--quiet", "--allow-empty", "-m", "Record observation"],
+                cwd=repo,
+                check=True,
+            )
+            commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+            observed = dt.datetime.fromisoformat("2026-08-01T10:00:00+00:00")
+            archive = root / "Aug.parquet"
+            rebuild_archives.rebuild_recorded_snapshots(
+                [(commit, source_path, observed, 1)], archive, str(repo), observed.date()
+            )
+            row = con.execute(
+                "SELECT git_commit, station_id, committed_at_utc FROM read_parquet(?)",
+                [str(archive)],
+            ).fetchone()
+        self.assertEqual(row, (commit, "001", observed))
+
     def test_upgrade_verifies_the_published_file_and_only_writes_staged_object(self) -> None:
         published = mock.Mock(
             generation=41,
@@ -220,3 +249,4 @@ class ArchiveSummaryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+import datetime as dt

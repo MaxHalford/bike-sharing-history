@@ -323,6 +323,30 @@ def canonical_station_to_row(
     }
 
 
+def canonical_station_rows(
+    snapshot: dict[str, Any],
+    *,
+    commit: str,
+    committed_at: dt.datetime,
+    source_path: str,
+    scraped_at_utc: str | None = None,
+) -> Iterator[dict[str, Any]]:
+    path = pathlib.PurePosixPath(source_path)
+    committed_at_utc = committed_at.astimezone(UTC).isoformat()
+    metadata = encode_json({key: value for key, value in snapshot.items() if key != "features"})
+    for feature in snapshot.get("features", []):
+        yield canonical_station_to_row(
+            feature,
+            commit=commit,
+            committed_at_utc=committed_at_utc,
+            source_path=source_path,
+            city=path.parent.stem,
+            provider=path.stem,
+            scraped_at_utc=scraped_at_utc,
+            source_snapshot_metadata_json=metadata,
+        )
+
+
 def canonical_weather_to_rows(
     snapshot: dict[str, Any],
     *,
@@ -443,13 +467,6 @@ def export_history(
     temporary_path: pathlib.Path | None = None
     rows_in_month = 0
     versions = 0
-    source_parts = pathlib.PurePosixPath(source_path).parts
-    canonical_city = pathlib.PurePosixPath(source_parts[2]).stem
-    canonical_provider = (
-        pathlib.PurePosixPath(source_parts[3]).stem
-        if source_path.startswith("data/stations/")
-        else ""
-    )
 
     def finish_month() -> None:
         nonlocal compressed_json, temporary_path, rows_in_month
@@ -539,22 +556,12 @@ def export_history(
                         source_path=source_path,
                     )
                 else:
-                    committed_at_utc = committed_at.isoformat()
-                    source_snapshot_metadata_json = encode_json(
-                        {key: value for key, value in snapshot.items() if key != "features"}
-                    )
-                    rows = (
-                        canonical_station_to_row(
-                            feature,
-                            commit=commit,
-                            committed_at_utc=committed_at_utc,
-                            source_path=source_path,
-                            city=canonical_city,
-                            provider=canonical_provider,
-                            scraped_at_utc=result.get("finished_at"),
-                            source_snapshot_metadata_json=source_snapshot_metadata_json,
-                        )
-                        for feature in snapshot.get("features", [])
+                    rows = canonical_station_rows(
+                        snapshot,
+                        commit=commit,
+                        committed_at=committed_at,
+                        source_path=source_path,
+                        scraped_at_utc=result.get("finished_at"),
                     )
 
                 for row in rows:

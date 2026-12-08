@@ -22,6 +22,11 @@ on:
         required: false
         default: false
         type: boolean
+      recover_stations:
+        description: Stage only missing or stale station archives and verify the full catalog
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: "30 5 5 * *" # 5:30am UTC on the 5th of every month
 
@@ -38,6 +43,7 @@ env:
 
 jobs:
   cities:
+    if: ${{ !inputs.recover_stations }}
     runs-on: ubuntu-latest
     outputs:
       batches: ${{ steps.matrix.outputs.batches }}
@@ -166,7 +172,7 @@ jobs:
           exit "${status}"
 
   verify-staged-stations:
-    if: ${{ inputs.stage_stations && inputs.city == '' && needs.archive.result == 'success' }}
+    if: ${{ !cancelled() && (inputs.recover_stations || (inputs.stage_stations && inputs.city == '' && needs.archive.result == 'success')) }}
     needs: archive
     runs-on: ubuntu-latest
     steps:
@@ -180,12 +186,12 @@ jobs:
 
       - run: python -m pip install "duckdb>=1.4" google-cloud-storage requests
 
-      - name: Recover station archives outside the current branch history
+      - name: Recover missing or stale station archives
         env:
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
         run: |
           python scrape/rebuild_archives.py --output-dir "${RUNNER_TEMP}/detached" \
-            --upload --stage-stations --stage-detached-stations
+            --upload --stage-stations --stage-missing-stations
 
       - run: python scrape/update_archive_summary.py --verify-station-upgrade
 
