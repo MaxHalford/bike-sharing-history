@@ -1,17 +1,24 @@
 {
-    "run_finished_at": "2026-11-14T18:28:23.541825+00:00",
-    "run_started_at": "2026-11-14T18:27:11.700325+00:00",
+    "run_finished_at": "2026-12-08T19:17:26.001447+00:00",
+    "run_started_at": "2026-12-08T19:15:28.396354+00:00",
     "systems": [
         {
             "attempts": 5,
+            "consecutive_unavailable": 1,
+            "error_kind": "unavailable",
             "error_type": "HTTPError",
-            "finished_at": "2026-11-14T18:28:03.767618+00:00",
+            "finished_at": "2026-12-08T19:16:50.415175+00:00",
             "gbfs_system_id": "nextbike_ap",
+            "http_status": 404,
+            "last_unavailable_at": "2026-12-08T19:16:50.415175+00:00",
+            "lifecycle": "active",
             "provider": "System Rower\u00f3w Miejskich w Pszczynie",
             "provider_slug": "system-rowerow-miejskich-w-pszczynie",
+            "scrape_mode": "normal",
             "source_id": "gbfs:nextbike_ap",
-            "started_at": "2026-11-14T18:27:48.283927+00:00",
-            "status": "error"
+            "started_at": "2026-12-08T19:16:34.929780+00:00",
+            "status": "error",
+            "unavailable_since_at": "2026-12-08T19:16:50.415175+00:00"
         }
     ]
 }
