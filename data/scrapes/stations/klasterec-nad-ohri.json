@@ -1,17 +1,24 @@
 {
-    "run_finished_at": "2026-12-08T17:16:21.674951+00:00",
-    "run_started_at": "2026-12-08T17:14:59.908637+00:00",
+    "run_finished_at": "2026-12-08T19:17:26.001447+00:00",
+    "run_started_at": "2026-12-08T19:15:28.396354+00:00",
     "systems": [
         {
             "attempts": 5,
+            "consecutive_unavailable": 1,
+            "error_kind": "unavailable",
             "error_type": "HTTPError",
-            "finished_at": "2026-12-08T17:15:19.540497+00:00",
+            "finished_at": "2026-12-08T19:15:49.249980+00:00",
             "gbfs_system_id": "nextbike_ko",
+            "http_status": 404,
+            "last_unavailable_at": "2026-12-08T19:15:49.249980+00:00",
+            "lifecycle": "active",
             "provider": "nextbike Kl\u00e1\u0161terec nad Oh\u0159\u00ed",
             "provider_slug": "nextbike-klasterec-nad-ohri",
+            "scrape_mode": "normal",
             "source_id": "gbfs:nextbike_ko",
-            "started_at": "2026-12-08T17:15:04.181576+00:00",
-            "status": "error"
+            "started_at": "2026-12-08T19:15:33.790991+00:00",
+            "status": "error",
+            "unavailable_since_at": "2026-12-08T19:15:49.249980+00:00"
         }
     ]
 }
