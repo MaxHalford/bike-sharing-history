@@ -38,7 +38,16 @@ class ScopedScrapeTest(unittest.TestCase):
         city_systems = [
             system for system in systems if utils.slugify(system.city) == city_slug
         ]
-        station_data = {"type": "FeatureCollection", "features": []}
+        station_data = {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "geometry": {"type": "Point", "coordinates": [0, 0]},
+                    "properties": {"station_id": "test"},
+                }
+            ],
+        }
         weather_data = {"hourly": {"time": []}}
 
         with (
@@ -76,19 +85,101 @@ class ScopedScrapeTest(unittest.TestCase):
             )
 
     def test_station_only_scrape_skips_weather(self) -> None:
+        previous = {"gbfs:seasonal": {"lifecycle": "paused"}}
         with (
             mock.patch.object(scrape_city_branches.scrape_stations, "main") as stations,
             mock.patch.object(scrape_city_branches.scrape_weather, "main") as weather,
         ):
             scrape_city_branches.scrape_all(
-                pathlib.Path("/tmp/scraped"), include_weather=False
+                pathlib.Path("/tmp/scraped"),
+                include_weather=False,
+                previous_by_source_id=previous,
             )
 
-        stations.assert_called_once_with(data_root=pathlib.Path("/tmp/scraped"))
+        stations.assert_called_once_with(
+            data_root=pathlib.Path("/tmp/scraped"),
+            previous_by_source_id=previous,
+        )
         weather.assert_not_called()
+
+    def test_previous_seasonal_state_is_loaded_from_city_branches(self) -> None:
+        seasonal = mock.Mock(
+            seasonal=True,
+            city="Example City",
+            source_id="gbfs:seasonal",
+        )
+        ordinary = mock.Mock(
+            seasonal=False,
+            city="Ordinary City",
+            source_id="gbfs:ordinary",
+        )
+        payload = {
+            "systems": [
+                {
+                    "source_id": "gbfs:seasonal",
+                    "status": "paused",
+                    "lifecycle": "paused",
+                    "next_probe_at": "2026-12-09T00:00:00+00:00",
+                }
+            ]
+        }
+        response = subprocess.CompletedProcess(
+            [], returncode=0, stdout=json.dumps(payload)
+        )
+
+        with (
+            mock.patch.object(
+                scrape_city_branches, "systems", [seasonal, ordinary]
+            ),
+            mock.patch.object(
+                scrape_city_branches, "run", return_value=response
+            ) as run,
+        ):
+            previous = scrape_city_branches.load_previous_station_results(
+                pathlib.Path("/repo"), "origin"
+            )
+
+        self.assertEqual(previous["gbfs:seasonal"]["lifecycle"], "paused")
+        run.assert_called_once_with(
+            "git",
+            "show",
+            "refs/remotes/origin/city/example-city:data/scrapes/stations/example-city.json",
+            cwd=pathlib.Path("/repo"),
+            check=False,
+        )
 
 
 class PublishCityTest(unittest.TestCase):
+    def test_paused_system_keeps_its_last_station_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            scraped = root / "scraped"
+            worktree = root / "worktree"
+            snapshot = worktree / "data/stations/benesov/nextbike-benesov.geojson"
+            write_json(snapshot, {"last_good": True})
+            write_json(
+                scraped / "data/scrapes/stations/benesov.json",
+                {
+                    "systems": [
+                        {
+                            "provider": "nextbike Benešov",
+                            "provider_slug": "nextbike-benesov",
+                            "source_id": "gbfs:nextbike_co",
+                            "status": "paused",
+                            "lifecycle": "paused",
+                        }
+                    ]
+                },
+            )
+
+            scrape_city_branches.sync_city_data(
+                scraped_root=scraped,
+                worktree=worktree,
+                city_slug="benesov",
+            )
+
+            self.assertEqual(json.loads(snapshot.read_text()), {"last_good": True})
+
     def test_city_tips_are_fetched_with_one_wildcard_refspec(self) -> None:
         remote_heads = "\n".join(
             f"commit-{index:03d}\trefs/heads/city/city-{index:03d}"

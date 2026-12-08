@@ -83,12 +83,55 @@ def fetch_city_tips(
         raise RuntimeError(f"Could not fetch city branches:\n{result.stdout}")
 
 
-def scrape_all(data_root: pathlib.Path, include_weather: bool = True) -> None:
+def load_previous_station_results(
+    repo: pathlib.Path,
+    remote: str,
+) -> dict[str, dict]:
+    seasonal_by_city = {}
+    for system in systems:
+        if system.seasonal:
+            seasonal_by_city.setdefault(utils.slugify(system.city), set()).add(
+                system.source_id
+            )
+
+    previous_by_source_id = {}
+    for city_slug, source_ids in seasonal_by_city.items():
+        result = run(
+            "git",
+            "show",
+            f"refs/remotes/{remote}/city/{city_slug}:data/scrapes/stations/{city_slug}.json",
+            cwd=repo,
+            check=False,
+        )
+        if result.returncode:
+            continue
+        try:
+            metadata = json.loads(result.stdout)
+        except json.JSONDecodeError:
+            continue
+        for row in metadata.get("systems", []):
+            source_id = row.get("source_id")
+            if source_id in source_ids:
+                previous_by_source_id[source_id] = row
+    return previous_by_source_id
+
+
+def scrape_all(
+    data_root: pathlib.Path,
+    include_weather: bool = True,
+    previous_by_source_id: dict[str, dict] | None = None,
+) -> None:
     # The station and weather collectors have their own bounded thread pools.
     # Running the two collectors together reduces wall time without creating a
     # thread per city.
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
-        futures = [executor.submit(scrape_stations.main, data_root=data_root)]
+        futures = [
+            executor.submit(
+                scrape_stations.main,
+                data_root=data_root,
+                previous_by_source_id=previous_by_source_id or {},
+            )
+        ]
         if include_weather:
             futures.append(executor.submit(scrape_weather.main, data_root=data_root))
         for future in futures:
@@ -314,6 +357,7 @@ def main() -> int:
         return 0
 
     fetch_city_tips(repo, args.remote)
+    previous_by_source_id = load_previous_station_results(repo, args.remote)
     run("git", "config", "user.name", "Automated", cwd=repo)
     run(
         "git",
@@ -330,7 +374,11 @@ def main() -> int:
         temporary_root = pathlib.Path(temporary)
         scraped_root = temporary_root / "scraped"
         worktrees_root = temporary_root / "worktrees"
-        scrape_all(scraped_root, include_weather=not args.skip_weather)
+        scrape_all(
+            scraped_root,
+            include_weather=not args.skip_weather,
+            previous_by_source_id=previous_by_source_id,
+        )
 
         for city in cities:
             try:

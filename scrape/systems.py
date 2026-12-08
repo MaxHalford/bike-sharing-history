@@ -18,6 +18,8 @@ class System:
     scrape: typing.Callable
     gbfs_system_id: str | None = None
     source_id: str | None = None
+    seasonal: bool = False
+    initially_paused: bool = False
 
 
 systems = []
@@ -3092,11 +3094,10 @@ _EXCLUDED_GBFS_SYSTEM_IDS = {
     "sobi_hamilton": "Allows returns away from hubs.",
 }
 
-# These discovery endpoints returned HTTP 404 when checked on 2026-11-14 or
-# 2026-12-08. The current Nextbike map does not list the systems and the GBFS
-# catalog does not provide replacement feeds. Recheck seasonal systems before
-# their next operating season instead of producing an error every 12 minutes.
-_INACTIVE_GBFS_SYSTEM_IDS = {
+# These Nextbike feeds disappear from the provider's catalog when their fleets
+# are stored for the winter. Keep them registered and let the station scraper
+# pause, probe, and reactivate them without another registry change.
+_SEASONAL_GBFS_SYSTEM_IDS = {
     "nextbike_ap",
     "nextbike_bp",
     "nextbike_co",
@@ -3140,12 +3141,6 @@ _INACTIVE_GBFS_SYSTEM_IDS = {
     "nextbike_zy",
     "nextbike_zs",
 }
-_EXCLUDED_GBFS_SYSTEM_IDS.update(
-    {
-        system_id: "The GBFS discovery endpoint returns HTTP 404."
-        for system_id in _INACTIVE_GBFS_SYSTEM_IDS
-    }
-)
 
 # These country-wide feeds cannot be represented as one city in the current
 # archive layout. Tokyo's separate Docomo feed remains active in the registry.
@@ -3535,6 +3530,10 @@ systems.extend(
     )
     for provider, city, country, latitude, longitude, network_id in _CITYBIKES_SYSTEMS
 )
+
+for system in systems:
+    if system.gbfs_system_id in _SEASONAL_GBFS_SYSTEM_IDS:
+        system.seasonal = True
 
 systems[:] = [
     system

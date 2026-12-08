@@ -154,10 +154,10 @@ class SystemsTest(unittest.TestCase):
         )
 
     def test_registry_contains_the_new_gbfs_systems(self) -> None:
-        self.assertEqual(len(systems), 345)
+        self.assertEqual(len(systems), 387)
         self.assertEqual(
             len({system.gbfs_system_id for system in systems if system.gbfs_system_id}),
-            289,
+            331,
         )
         self.assertTrue(
             {
@@ -232,37 +232,63 @@ class SystemsTest(unittest.TestCase):
             ]
         )
 
-    def test_unavailable_nextbike_feeds_are_not_registered(self) -> None:
-        unavailable_ids = {
+    def test_seasonal_nextbike_feeds_are_registered_and_managed(self) -> None:
+        seasonal_ids = {
+            "nextbike_ap",
+            "nextbike_bp",
             "nextbike_co",
             "nextbike_cq",
+            "nextbike_cu",
             "nextbike_cw",
             "nextbike_gp",
             "nextbike_ko",
+            "nextbike_kr",
             "nextbike_lo",
             "nextbike_nc",
             "nextbike_nd",
             "nextbike_ne",
             "nextbike_ns",
+            "nextbike_oa",
+            "nextbike_oe",
+            "nextbike_or",
+            "nextbike_os",
             "nextbike_pi",
+            "nextbike_pj",
             "nextbike_pm",
             "nextbike_pn",
             "nextbike_ps",
             "nextbike_tj",
+            "nextbike_tn",
             "nextbike_tr",
             "nextbike_ts",
             "nextbike_tx",
             "nextbike_ty",
+            "nextbike_ud",
+            "nextbike_uf",
+            "nextbike_uk",
             "nextbike_uo",
+            "nextbike_uu",
+            "nextbike_vr",
             "nextbike_vw",
+            "nextbike_wf",
+            "nextbike_xa",
             "nextbike_xb",
             "nextbike_xc",
             "nextbike_zs",
+            "nextbike_zy",
         }
-        active_ids = {system.gbfs_system_id for system in systems}
+        managed = {
+            system.gbfs_system_id: system
+            for system in systems
+            if system.gbfs_system_id in seasonal_ids
+        }
 
-        self.assertTrue(unavailable_ids <= systems_module._INACTIVE_GBFS_SYSTEM_IDS)
-        self.assertTrue(unavailable_ids.isdisjoint(active_ids))
+        self.assertEqual(set(managed), seasonal_ids)
+        self.assertTrue(all(system.seasonal for system in managed.values()))
+        self.assertFalse(any(system.initially_paused for system in managed.values()))
+        self.assertTrue(
+            seasonal_ids.isdisjoint(systems_module._EXCLUDED_GBFS_SYSTEM_IDS)
+        )
 
     def test_every_system_has_a_unique_source_id(self) -> None:
         self.assertEqual(

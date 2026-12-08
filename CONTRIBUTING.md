@@ -4,7 +4,7 @@ Add or update bike-sharing systems in `scrape/systems.py`, then run the test sui
 
 ## Scheduled jobs
 
-Railway scrapes station data every 10 minutes. The first run of each UTC hour also scrapes weather. `railway.toml` sets the schedule to `1,11,21,31,41,51 * * * *`. `Dockerfile` and `scripts/railway-scrape.sh` define the container and its entry point.
+Railway scrapes active station data every 10 minutes. Only explicitly seasonal feeds that continuously return HTTP 404 or HTTP 410 for at least 12 hours, with at least six observations, are paused; a gap longer than one hour or any other outcome resets the unavailability window. Empty, malformed, rate-limited, authenticated, server-error, timeout, DNS, TLS, and connection failures remain visible errors at the normal cadence. Paused feeds are probed once every six hours and return to the normal cadence automatically after a non-empty response. The lifecycle state is stored in each city branch's station scrape metadata, so it survives deployments without a separate database. The first run of each UTC hour also scrapes weather. `railway.toml` sets the schedule to `1,11,21,31,41,51 * * * *`. `Dockerfile` and `scripts/railway-scrape.sh` define the container and its entry point.
 
 The live scraper workflow in `.github/workflows/scrape.yml` is a manual fallback and must not have a schedule.
 
