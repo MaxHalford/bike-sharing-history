@@ -154,10 +154,10 @@ class SystemsTest(unittest.TestCase):
         )
 
     def test_registry_contains_the_new_gbfs_systems(self) -> None:
-        self.assertEqual(len(systems), 369)
+        self.assertEqual(len(systems), 345)
         self.assertEqual(
             len({system.gbfs_system_id for system in systems if system.gbfs_system_id}),
-            313,
+            289,
         )
         self.assertTrue(
             {
@@ -204,11 +204,8 @@ class SystemsTest(unittest.TestCase):
                 "nextbike_gv",
                 "nextbike_gy",
                 "nextbike_ls",
-                "nextbike_pn",
                 "nextbike_st",
-                "nextbike_tx",
                 "nextbike_um",
-                "nextbike_xc",
                 "nextbike_zz",
                 "trondheimbysykkel",
                 "velivert_saint_etienne",
@@ -234,6 +231,38 @@ class SystemsTest(unittest.TestCase):
                 if system.provider.lower() in {"beryl", "lime"}
             ]
         )
+
+    def test_unavailable_nextbike_feeds_are_not_registered(self) -> None:
+        unavailable_ids = {
+            "nextbike_co",
+            "nextbike_cq",
+            "nextbike_cw",
+            "nextbike_gp",
+            "nextbike_ko",
+            "nextbike_lo",
+            "nextbike_nc",
+            "nextbike_nd",
+            "nextbike_ne",
+            "nextbike_ns",
+            "nextbike_pi",
+            "nextbike_pm",
+            "nextbike_pn",
+            "nextbike_ps",
+            "nextbike_tj",
+            "nextbike_tr",
+            "nextbike_ts",
+            "nextbike_tx",
+            "nextbike_ty",
+            "nextbike_uo",
+            "nextbike_vw",
+            "nextbike_xb",
+            "nextbike_xc",
+            "nextbike_zs",
+        }
+        active_ids = {system.gbfs_system_id for system in systems}
+
+        self.assertTrue(unavailable_ids <= systems_module._INACTIVE_GBFS_SYSTEM_IDS)
+        self.assertTrue(unavailable_ids.isdisjoint(active_ids))
 
     def test_every_system_has_a_unique_source_id(self) -> None:
         self.assertEqual(

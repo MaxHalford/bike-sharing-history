@@ -3092,28 +3092,53 @@ _EXCLUDED_GBFS_SYSTEM_IDS = {
     "sobi_hamilton": "Allows returns away from hubs.",
 }
 
-# These discovery endpoints returned HTTP 404 on 2026-11-14. The current GBFS
+# These discovery endpoints returned HTTP 404 when checked on 2026-11-14 or
+# 2026-12-08. The current Nextbike map does not list the systems and the GBFS
 # catalog does not provide replacement feeds. Recheck seasonal systems before
 # their next operating season instead of producing an error every 12 minutes.
 _INACTIVE_GBFS_SYSTEM_IDS = {
     "nextbike_ap",
     "nextbike_bp",
+    "nextbike_co",
+    "nextbike_cq",
     "nextbike_cu",
+    "nextbike_cw",
+    "nextbike_gp",
+    "nextbike_ko",
     "nextbike_kr",
+    "nextbike_lo",
+    "nextbike_nc",
+    "nextbike_nd",
+    "nextbike_ne",
+    "nextbike_ns",
     "nextbike_oa",
     "nextbike_oe",
     "nextbike_or",
     "nextbike_os",
+    "nextbike_pi",
     "nextbike_pj",
+    "nextbike_pm",
+    "nextbike_pn",
+    "nextbike_ps",
+    "nextbike_tj",
     "nextbike_tn",
+    "nextbike_tr",
+    "nextbike_ts",
+    "nextbike_tx",
+    "nextbike_ty",
     "nextbike_ud",
     "nextbike_uf",
     "nextbike_uk",
+    "nextbike_uo",
     "nextbike_uu",
     "nextbike_vr",
+    "nextbike_vw",
     "nextbike_wf",
     "nextbike_xa",
+    "nextbike_xb",
+    "nextbike_xc",
     "nextbike_zy",
+    "nextbike_zs",
 }
 _EXCLUDED_GBFS_SYSTEM_IDS.update(
     {
