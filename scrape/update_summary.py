@@ -39,8 +39,11 @@ def main():
         branch_tree_url = (
             f"https://github.com/MaxHalford/bike-sharing-history/tree/city/{city_slug}"
         )
+        provider = (
+            f"{system.provider} *(seasonal)*" if system.seasonal else system.provider
+        )
         new_table.append(
-            f"| {i:>03} | {system.country} | {system.city} | {system.provider} | "
+            f"| {i:>03} | {system.country} | {system.city} | {provider} | "
             f"[`city/{city_slug}`]({branch_tree_url}) | "
             f"[`{city_slug}/{provider_slug}.geojson`]({branch_url}/data/stations/{city_slug}/{provider_slug}.geojson) | "
             f"[`{city_slug}.json`]({branch_url}/data/weather/{city_slug}.json) |\n"
