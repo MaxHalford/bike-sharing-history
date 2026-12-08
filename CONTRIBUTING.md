@@ -12,4 +12,6 @@ GitHub Actions continues to run the monthly archive workflow in `.github/workflo
 
 Run the Archive workflow with `stage_stations` to rebuild every published station month under `stations-v3`. The workflow checks snapshot row counts against the published files. Its final job checks the staged catalog against the full published catalog.
 
+Run with `recover_stations` to retry missing or stale files and verify the full catalog without repeating the city jobs.
+
 After the full staged run passes, set the repository variable `STATION_ARCHIVE_PREFIX` to `stations-v3`. An ordinary Archive run then switches the archive index to that prefix. Existing file URLs retain their original format.
