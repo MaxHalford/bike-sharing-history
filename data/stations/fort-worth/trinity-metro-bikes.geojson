@@ -17,7 +17,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:16.172Z",
+                "last_reported": "2026-12-10T04:48:35.594Z",
                 "name": [
                     {
                         "language": "en",
@@ -123,7 +123,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:15.503Z",
+                "last_reported": "2026-12-10T04:49:37.972Z",
                 "name": [
                     {
                         "language": "en",
@@ -229,7 +229,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:44.773Z",
+                "last_reported": "2026-12-10T04:49:59.801Z",
                 "name": [
                     {
                         "language": "en",
@@ -248,9 +248,9 @@
                         "text": "TCU Cantey"
                     }
                 ],
-                "num_docks_available": 10,
+                "num_docks_available": 9,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 1,
+                "num_vehicles_available": 2,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -278,6 +278,112 @@
                     }
                 ],
                 "station_id": "11",
+                "vehicle_docks_available": [
+                    {
+                        "count": 9,
+                        "vehicle_type_ids": [
+                            "EFIT",
+                            "FIT"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 11,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 2,
+                        "vehicle_type_id": "EFIT"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
+                    -97.3594,
+                    32.70956
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "address": "TCU Lowden",
+                "capacity": 11,
+                "external_id": "0cfc4865-df88-11ef-9432-02eecdd4912b",
+                "is_charging_station": true,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2026-12-10T04:49:57.651Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "TCU Lowden"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "TCU Lowden"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "TCU Lowden"
+                    },
+                    {
+                        "language": "es",
+                        "text": "TCU Lowden"
+                    }
+                ],
+                "num_docks_available": 10,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 1,
+                "num_vehicles_disabled": 0,
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": "12"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "12"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "12"
+                    },
+                    {
+                        "language": "es",
+                        "text": "12"
+                    }
+                ],
+                "station_id": "12",
                 "vehicle_docks_available": [
                     {
                         "count": 10,
@@ -321,112 +427,6 @@
         {
             "geometry": {
                 "coordinates": [
-                    -97.3594,
-                    32.70956
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "address": "TCU Lowden",
-                "capacity": 11,
-                "external_id": "0cfc4865-df88-11ef-9432-02eecdd4912b",
-                "is_charging_station": true,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:38.702Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "TCU Lowden"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "TCU Lowden"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "TCU Lowden"
-                    },
-                    {
-                        "language": "es",
-                        "text": "TCU Lowden"
-                    }
-                ],
-                "num_docks_available": 11,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 0,
-                "num_vehicles_disabled": 0,
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": "12"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "12"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "12"
-                    },
-                    {
-                        "language": "es",
-                        "text": "12"
-                    }
-                ],
-                "station_id": "12",
-                "vehicle_docks_available": [
-                    {
-                        "count": 11,
-                        "vehicle_type_ids": [
-                            "EFIT",
-                            "FIT"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 11,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "EFIT"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
                     -97.3637,
                     32.72445
                 ],
@@ -441,7 +441,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:25.434Z",
+                "last_reported": "2026-12-10T04:49:50.063Z",
                 "name": [
                     {
                         "language": "en",
@@ -547,7 +547,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:57.246Z",
+                "last_reported": "2026-12-10T04:48:19.222Z",
                 "name": [
                     {
                         "language": "en",
@@ -653,7 +653,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:16.421Z",
+                "last_reported": "2026-12-10T04:48:37.237Z",
                 "name": [
                     {
                         "language": "en",
@@ -759,7 +759,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:35.158Z",
+                "last_reported": "2026-12-10T04:48:51.086Z",
                 "name": [
                     {
                         "language": "en",
@@ -865,7 +865,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:58.378Z",
+                "last_reported": "2026-12-10T04:48:17.628Z",
                 "name": [
                     {
                         "language": "en",
@@ -971,7 +971,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:08.588Z",
+                "last_reported": "2026-12-10T04:48:21.095Z",
                 "name": [
                     {
                         "language": "en",
@@ -1077,7 +1077,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:16.667Z",
+                "last_reported": "2026-12-10T04:49:39.251Z",
                 "name": [
                     {
                         "language": "en",
@@ -1183,7 +1183,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:52.031Z",
+                "last_reported": "2026-12-10T04:49:18.196Z",
                 "name": [
                     {
                         "language": "en",
@@ -1289,7 +1289,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:18.563Z",
+                "last_reported": "2026-12-10T04:48:37.437Z",
                 "name": [
                     {
                         "language": "en",
@@ -1395,7 +1395,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:46.444Z",
+                "last_reported": "2026-12-10T04:50:02.924Z",
                 "name": [
                     {
                         "language": "en",
@@ -1501,7 +1501,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:55.113Z",
+                "last_reported": "2026-12-10T04:49:11.512Z",
                 "name": [
                     {
                         "language": "en",
@@ -1607,7 +1607,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:33.057Z",
+                "last_reported": "2026-12-10T04:48:47.892Z",
                 "name": [
                     {
                         "language": "en",
@@ -1713,7 +1713,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:39.726Z",
+                "last_reported": "2026-12-10T04:50:04.951Z",
                 "name": [
                     {
                         "language": "en",
@@ -1819,7 +1819,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:37.576Z",
+                "last_reported": "2026-12-10T04:49:53.426Z",
                 "name": [
                     {
                         "language": "en",
@@ -1925,7 +1925,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:49.959Z",
+                "last_reported": "2026-12-10T04:49:13.339Z",
                 "name": [
                     {
                         "language": "en",
@@ -2031,7 +2031,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:27.424Z",
+                "last_reported": "2026-12-10T04:48:51.674Z",
                 "name": [
                     {
                         "language": "en",
@@ -2137,7 +2137,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:00.446Z",
+                "last_reported": "2026-12-10T04:48:19.757Z",
                 "name": [
                     {
                         "language": "en",
@@ -2243,7 +2243,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:08.734Z",
+                "last_reported": "2026-12-10T04:49:33.388Z",
                 "name": [
                     {
                         "language": "en",
@@ -2349,7 +2349,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:15.616Z",
+                "last_reported": "2026-12-10T04:48:37.035Z",
                 "name": [
                     {
                         "language": "en",
@@ -2455,7 +2455,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:41.179Z",
+                "last_reported": "2026-12-10T04:49:56.458Z",
                 "name": [
                     {
                         "language": "en",
@@ -2561,7 +2561,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:59.551Z",
+                "last_reported": "2026-12-10T04:48:18.332Z",
                 "name": [
                     {
                         "language": "en",
@@ -2667,7 +2667,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:30.746Z",
+                "last_reported": "2026-12-10T04:48:53.775Z",
                 "name": [
                     {
                         "language": "en",
@@ -2773,7 +2773,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:50.517Z",
+                "last_reported": "2026-12-10T04:48:12.364Z",
                 "name": [
                     {
                         "language": "en",
@@ -2879,7 +2879,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:18.861Z",
+                "last_reported": "2026-12-10T04:49:42.136Z",
                 "name": [
                     {
                         "language": "en",
@@ -2985,7 +2985,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:54.395Z",
+                "last_reported": "2026-12-10T04:49:22.616Z",
                 "name": [
                     {
                         "language": "en",
@@ -3091,7 +3091,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:34.134Z",
+                "last_reported": "2026-12-10T04:49:00.437Z",
                 "name": [
                     {
                         "language": "en",
@@ -3197,7 +3197,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:08.429Z",
+                "last_reported": "2026-12-10T04:49:33.212Z",
                 "name": [
                     {
                         "language": "en",
@@ -3303,7 +3303,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:32.64Z",
+                "last_reported": "2026-12-10T04:49:56.215Z",
                 "name": [
                     {
                         "language": "en",
@@ -3409,7 +3409,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:52.76Z",
+                "last_reported": "2026-12-10T04:49:07.973Z",
                 "name": [
                     {
                         "language": "en",
@@ -3515,7 +3515,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:51.753Z",
+                "last_reported": "2026-12-10T04:50:07.394Z",
                 "name": [
                     {
                         "language": "en",
@@ -3621,7 +3621,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:59.85Z",
+                "last_reported": "2026-12-10T04:48:19.155Z",
                 "name": [
                     {
                         "language": "en",
@@ -3727,7 +3727,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:00.473Z",
+                "last_reported": "2026-12-10T04:48:20.335Z",
                 "name": [
                     {
                         "language": "en",
@@ -3833,7 +3833,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:18.201Z",
+                "last_reported": "2026-12-10T04:49:34.108Z",
                 "name": [
                     {
                         "language": "en",
@@ -3852,9 +3852,9 @@
                         "text": "Crockett Row"
                     }
                 ],
-                "num_docks_available": 8,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 7,
+                "num_vehicles_available": 8,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -3884,7 +3884,7 @@
                 "station_id": "46",
                 "vehicle_docks_available": [
                     {
-                        "count": 8,
+                        "count": 7,
                         "vehicle_type_ids": [
                             "EFIT",
                             "FIT"
@@ -3910,7 +3910,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 1,
+                        "count": 2,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -3939,7 +3939,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:44.525Z",
+                "last_reported": "2026-12-10T04:49:07.275Z",
                 "name": [
                     {
                         "language": "en",
@@ -4045,7 +4045,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:41.093Z",
+                "last_reported": "2026-12-10T04:50:05.733Z",
                 "name": [
                     {
                         "language": "en",
@@ -4151,7 +4151,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:18.065Z",
+                "last_reported": "2026-12-10T04:48:36.878Z",
                 "name": [
                     {
                         "language": "en",
@@ -4257,7 +4257,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:59.443Z",
+                "last_reported": "2026-12-10T04:49:21.903Z",
                 "name": [
                     {
                         "language": "en",
@@ -4363,7 +4363,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:05.7Z",
+                "last_reported": "2026-12-10T04:48:18.363Z",
                 "name": [
                     {
                         "language": "en",
@@ -4469,7 +4469,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:48.62Z",
+                "last_reported": "2026-12-10T04:49:04.422Z",
                 "name": [
                     {
                         "language": "en",
@@ -4575,7 +4575,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:27.983Z",
+                "last_reported": "2026-12-10T04:49:43.653Z",
                 "name": [
                     {
                         "language": "en",
@@ -4681,7 +4681,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:21.063Z",
+                "last_reported": "2026-12-10T04:49:44.773Z",
                 "name": [
                     {
                         "language": "en",
@@ -4787,7 +4787,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:23.055Z",
+                "last_reported": "2026-12-10T04:48:44.183Z",
                 "name": [
                     {
                         "language": "en",
@@ -4893,7 +4893,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:16.34Z",
+                "last_reported": "2026-12-10T04:49:41.54Z",
                 "name": [
                     {
                         "language": "en",
@@ -4999,7 +4999,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:08.733Z",
+                "last_reported": "2026-12-10T04:49:24.006Z",
                 "name": [
                     {
                         "language": "en",
@@ -5105,7 +5105,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:48.736Z",
+                "last_reported": "2026-12-10T04:50:04.137Z",
                 "name": [
                     {
                         "language": "en",
@@ -5211,7 +5211,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:57.025Z",
+                "last_reported": "2026-12-10T04:49:22.043Z",
                 "name": [
                     {
                         "language": "en",
@@ -5317,7 +5317,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:14.048Z",
+                "last_reported": "2026-12-10T04:49:37.51Z",
                 "name": [
                     {
                         "language": "en",
@@ -5423,7 +5423,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:36:49.874Z",
+                "last_reported": "2026-12-10T04:49:05.858Z",
                 "name": [
                     {
                         "language": "en",
@@ -5529,7 +5529,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:37.079Z",
+                "last_reported": "2026-12-10T04:50:02.461Z",
                 "name": [
                     {
                         "language": "en",
@@ -5635,7 +5635,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:21.588Z",
+                "last_reported": "2026-12-10T04:48:40.855Z",
                 "name": [
                     {
                         "language": "en",
@@ -5741,7 +5741,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:37:30.965Z",
+                "last_reported": "2026-12-10T04:49:54.581Z",
                 "name": [
                     {
                         "language": "en",
@@ -5762,8 +5762,8 @@
                 ],
                 "num_docks_available": 5,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 5,
-                "num_vehicles_disabled": 1,
+                "num_vehicles_available": 4,
+                "num_vehicles_disabled": 2,
                 "rental_methods": [
                     "key",
                     "transitcard",
@@ -5822,7 +5822,7 @@
                         "vehicle_type_id": "FIT"
                     },
                     {
-                        "count": 4,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -5847,7 +5847,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:22.834Z",
+                "last_reported": "2026-12-10T04:48:42.057Z",
                 "name": [
                     {
                         "language": "en",
@@ -5866,9 +5866,9 @@
                         "text": "TCU Bookstore"
                     }
                 ],
-                "num_docks_available": 6,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 9,
+                "num_vehicles_available": 8,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -5898,7 +5898,7 @@
                 "station_id": "8",
                 "vehicle_docks_available": [
                     {
-                        "count": 6,
+                        "count": 7,
                         "vehicle_type_ids": [
                             "EFIT",
                             "FIT"
@@ -5928,7 +5928,7 @@
                         "vehicle_type_id": "FIT"
                     },
                     {
-                        "count": 9,
+                        "count": 8,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -5953,7 +5953,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-10T04:38:04.498Z",
+                "last_reported": "2026-12-10T04:48:26.66Z",
                 "name": [
                     {
                         "language": "en",
@@ -6045,12 +6045,12 @@
     ],
     "gbfs": {
         "station_information": {
-            "last_updated": "2026-12-10T04:38:49Z",
-            "ttl": 24,
+            "last_updated": "2026-12-10T04:50:35Z",
+            "ttl": 8,
             "version": "3.0"
         },
         "station_status": {
-            "last_updated": "2026-12-10T04:38:50Z",
+            "last_updated": "2026-12-10T04:50:35Z",
             "ttl": 8,
             "version": "3.0"
         }
