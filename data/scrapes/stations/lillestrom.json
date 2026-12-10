@@ -1,19 +1,23 @@
 {
-    "run_finished_at": "2026-12-10T21:26:46.394521+00:00",
-    "run_started_at": "2026-12-10T21:26:07.630019+00:00",
+    "run_finished_at": "2026-12-10T21:38:09.124472+00:00",
+    "run_started_at": "2026-12-10T21:37:25.647898+00:00",
     "systems": [
         {
             "attempts": 5,
+            "consecutive_unavailable": 1,
+            "error_kind": "unavailable",
             "error_type": "EmptyStationFeedError",
-            "finished_at": "2026-12-10T21:26:23.225416+00:00",
+            "finished_at": "2026-12-10T21:37:41.357587+00:00",
             "gbfs_system_id": "lillestrom",
+            "last_unavailable_at": "2026-12-10T21:37:41.357587+00:00",
             "lifecycle": "active",
             "provider": "JCDecaux",
             "provider_slug": "jcdecaux",
             "scrape_mode": "normal",
             "source_id": "gbfs:lillestrom",
-            "started_at": "2026-12-10T21:26:07.761385+00:00",
-            "status": "error"
+            "started_at": "2026-12-10T21:37:25.799536+00:00",
+            "status": "error",
+            "unavailable_since_at": "2026-12-10T21:37:41.357587+00:00"
         }
     ]
 }
