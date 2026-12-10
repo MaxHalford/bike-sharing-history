@@ -36,7 +36,7 @@ def http_error(status_code: int) -> requests.HTTPError:
     return requests.HTTPError(response=response)
 
 
-def seasonal_system(scrape) -> System:
+def seasonal_system(scrape, *, empty_feed_means_unavailable=False) -> System:
     return System(
         provider="Seasonal Bikes",
         city="Example City",
@@ -48,6 +48,7 @@ def seasonal_system(scrape) -> System:
         source_id="gbfs:seasonal_example",
         seasonal=True,
         initially_paused=True,
+        empty_feed_means_unavailable=empty_feed_means_unavailable,
     )
 
 
@@ -466,6 +467,42 @@ class SeasonalScrapeTest(unittest.TestCase):
         self.assertEqual(metadata["status"], "paused")
         self.assertEqual(metadata["http_status"], 410)
         self.assertEqual(metadata["consecutive_unavailable"], 144)
+        self.assertEqual(metadata["unavailable_since_at"], unavailable_since.isoformat())
+
+    def test_documented_seasonal_empty_feed_can_pause(self) -> None:
+        scrape = mock.Mock(return_value={"type": "FeatureCollection", "features": []})
+        system = seasonal_system(scrape, empty_feed_means_unavailable=True)
+        unavailable_since = NOW - dt.timedelta(hours=12)
+        previous = {
+            system.source_id: {
+                "source_id": system.source_id,
+                "lifecycle": "active",
+                "error_kind": "unavailable",
+                "consecutive_unavailable": 71,
+                "unavailable_since_at": unavailable_since.isoformat(),
+                "last_unavailable_at": (NOW - dt.timedelta(minutes=10)).isoformat(),
+            }
+        }
+
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            mock.patch.object(scrape_stations, "systems", [system]),
+        ):
+            root = pathlib.Path(temporary)
+            scrape_stations.main(
+                data_root=root,
+                previous_by_source_id=previous,
+                now=NOW,
+            )
+            metadata = json.loads(
+                (root / "data/scrapes/stations/example-city.json").read_text()
+            )["systems"][0]
+
+        self.assertEqual(scrape.call_count, 1)
+        self.assertEqual(metadata["status"], "paused")
+        self.assertEqual(metadata["error_type"], "EmptyStationFeedError")
+        self.assertEqual(metadata["error_kind"], "unavailable")
+        self.assertEqual(metadata["consecutive_unavailable"], 72)
         self.assertEqual(metadata["unavailable_since_at"], unavailable_since.isoformat())
 
     def test_empty_feed_does_not_overwrite_last_good_snapshot(self) -> None:

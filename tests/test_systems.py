@@ -290,6 +290,15 @@ class SystemsTest(unittest.TestCase):
             seasonal_ids.isdisjoint(systems_module._EXCLUDED_GBFS_SYSTEM_IDS)
         )
 
+    def test_lillestrom_uses_documented_seasonal_empty_feed_lifecycle(self) -> None:
+        lillestrom = next(
+            system for system in systems if system.gbfs_system_id == "lillestrom"
+        )
+
+        self.assertTrue(lillestrom.seasonal)
+        self.assertTrue(lillestrom.empty_feed_means_unavailable)
+        self.assertFalse(lillestrom.initially_paused)
+
     def test_every_system_has_a_unique_source_id(self) -> None:
         self.assertEqual(
             len({system.source_id for system in systems}),

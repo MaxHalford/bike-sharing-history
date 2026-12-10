@@ -20,6 +20,7 @@ class System:
     source_id: str | None = None
     seasonal: bool = False
     initially_paused: bool = False
+    empty_feed_means_unavailable: bool = False
 
 
 systems = []
@@ -110,7 +111,12 @@ systems.extend(
             city="Luxembourg", country="🇱🇺", latitude=49.611621, longitude=6.131935
         ),
         jcdecaux_city(
-            city="Lillestrøm", country="🇳🇴", latitude=59.955200, longitude=11.050600
+            city="Lillestrøm",
+            country="🇳🇴",
+            latitude=59.955200,
+            longitude=11.050600,
+            seasonal=True,
+            empty_feed_means_unavailable=True,
         ),
         jcdecaux_city(
             city="Besançon", country="🇫🇷", latitude=47.237829, longitude=6.024054
