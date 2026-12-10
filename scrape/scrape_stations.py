@@ -50,8 +50,10 @@ def _http_status(exc: Exception) -> int | None:
     return None
 
 
-def _is_unavailable(exc: Exception) -> bool:
-    return _http_status(exc) in _UNAVAILABLE_HTTP_STATUSES
+def _is_unavailable(system, exc: Exception) -> bool:
+    return _http_status(exc) in _UNAVAILABLE_HTTP_STATUSES or (
+        system.empty_feed_means_unavailable and isinstance(exc, EmptyStationFeedError)
+    )
 
 
 def validate_station_snapshot(data: object) -> None:
@@ -178,7 +180,7 @@ def apply_lifecycle(
         result["next_probe_at"] = (now + PROBE_INTERVAL).isoformat()
         result["lifecycle"] = "paused"
         result["paused_at"] = previous.get("paused_at", result["finished_at"])
-        if _is_unavailable(exc):
+        if _is_unavailable(system, exc):
             result["status"] = "paused"
             result["error_kind"] = "unavailable"
             result["consecutive_unavailable"] = (
@@ -195,7 +197,7 @@ def apply_lifecycle(
             result["last_success_at"] = previous["last_success_at"]
         return result
 
-    if _is_unavailable(exc):
+    if _is_unavailable(system, exc):
         finished_at = _timestamp(result["finished_at"]) or now
         last_unavailable_at = _timestamp(previous.get("last_unavailable_at"))
         unavailable_since = _timestamp(previous.get("unavailable_since_at"))
