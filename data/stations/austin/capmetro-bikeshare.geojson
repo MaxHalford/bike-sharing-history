@@ -17,7 +17,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:44.124Z",
+                "last_reported": "2026-12-11T16:26:08.736Z",
                 "name": [
                     {
                         "language": "en",
@@ -128,7 +128,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:00.802Z",
+                "last_reported": "2026-12-11T16:26:24.242Z",
                 "name": [
                     {
                         "language": "en",
@@ -147,9 +147,9 @@
                         "text": "W 22.5/Rio Grande"
                     }
                 ],
-                "num_docks_available": 3,
+                "num_docks_available": 1,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 4,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -179,7 +179,7 @@
                 "station_id": "10",
                 "vehicle_docks_available": [
                     {
-                        "count": 3,
+                        "count": 1,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -190,6 +190,119 @@
                 "vehicle_docks_capacity": [
                     {
                         "count": 5,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "BOOST"
+                    },
+                    {
+                        "count": 4,
+                        "vehicle_type_id": "EFIT"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
+                    -97.74696,
+                    30.285397000000003
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "address": "900 West 22nd Street",
+                "capacity": 25,
+                "cross_street": "W 22nd and Pearl",
+                "external_id": "d88006e9-624d-4f67-961e-a0c14ade70ec",
+                "is_charging_station": true,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2026-12-11T16:25:53.484Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "W 22nd/Pearl"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "W 22nd/Pearl"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "W 22nd/Pearl"
+                    },
+                    {
+                        "language": "es",
+                        "text": "W 22nd/Pearl"
+                    }
+                ],
+                "num_docks_available": 23,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 2,
+                "num_vehicles_disabled": 0,
+                "post_code": "78705",
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": "105"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "105"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "105"
+                    },
+                    {
+                        "language": "es",
+                        "text": "105"
+                    }
+                ],
+                "station_id": "100",
+                "vehicle_docks_available": [
+                    {
+                        "count": 23,
+                        "vehicle_type_ids": [
+                            "EFIT",
+                            "BOOST",
+                            "FIT"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 25,
                         "vehicle_type_ids": [
                             "ASTRO",
                             "BOOST",
@@ -225,119 +338,6 @@
         {
             "geometry": {
                 "coordinates": [
-                    -97.74696,
-                    30.285397000000003
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "address": "900 West 22nd Street",
-                "capacity": 25,
-                "cross_street": "W 22nd and Pearl",
-                "external_id": "d88006e9-624d-4f67-961e-a0c14ade70ec",
-                "is_charging_station": true,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:37.388Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "W 22nd/Pearl"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "W 22nd/Pearl"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "W 22nd/Pearl"
-                    },
-                    {
-                        "language": "es",
-                        "text": "W 22nd/Pearl"
-                    }
-                ],
-                "num_docks_available": 24,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 1,
-                "num_vehicles_disabled": 0,
-                "post_code": "78705",
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": "105"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "105"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "105"
-                    },
-                    {
-                        "language": "es",
-                        "text": "105"
-                    }
-                ],
-                "station_id": "100",
-                "vehicle_docks_available": [
-                    {
-                        "count": 24,
-                        "vehicle_type_ids": [
-                            "EFIT",
-                            "BOOST",
-                            "FIT"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 25,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "BOOST"
-                    },
-                    {
-                        "count": 1,
-                        "vehicle_type_id": "EFIT"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
                     -97.757761,
                     30.282177999999995
                 ],
@@ -352,7 +352,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:27.067Z",
+                "last_reported": "2026-12-11T16:26:55.946Z",
                 "name": [
                     {
                         "language": "en",
@@ -465,7 +465,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:04.34Z",
+                "last_reported": "2026-12-11T16:26:20.271Z",
                 "name": [
                     {
                         "language": "en",
@@ -484,9 +484,9 @@
                         "text": "Dean Keeton/Robert Dedman Dr."
                     }
                 ],
-                "num_docks_available": 13,
+                "num_docks_available": 14,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 1,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -516,7 +516,7 @@
                 "station_id": "102",
                 "vehicle_docks_available": [
                     {
-                        "count": 13,
+                        "count": 14,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -551,7 +551,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 2,
+                        "count": 1,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -576,7 +576,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:43.3Z",
+                "last_reported": "2026-12-11T16:25:54.356Z",
                 "name": [
                     {
                         "language": "en",
@@ -687,7 +687,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:06.354Z",
+                "last_reported": "2026-12-11T16:26:30.363Z",
                 "name": [
                     {
                         "language": "en",
@@ -798,7 +798,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:06.435Z",
+                "last_reported": "2026-12-11T16:25:29.486Z",
                 "name": [
                     {
                         "language": "en",
@@ -911,7 +911,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:51.467Z",
+                "last_reported": "2026-12-11T16:27:11.633Z",
                 "name": [
                     {
                         "language": "en",
@@ -930,9 +930,9 @@
                         "text": "Manor/Leona"
                     }
                 ],
-                "num_docks_available": 11,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
+                "num_vehicles_available": 3,
                 "num_vehicles_disabled": 0,
                 "post_code": "78722",
                 "rental_methods": [
@@ -963,7 +963,7 @@
                 "station_id": "109",
                 "vehicle_docks_available": [
                     {
-                        "count": 11,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -998,7 +998,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 4,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1023,7 +1023,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:49.279Z",
+                "last_reported": "2026-12-11T16:26:13.478Z",
                 "name": [
                     {
                         "language": "en",
@@ -1135,7 +1135,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:30.499Z",
+                "last_reported": "2026-12-11T16:26:47.872Z",
                 "name": [
                     {
                         "language": "en",
@@ -1246,7 +1246,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:18.954Z",
+                "last_reported": "2026-12-11T16:26:33.662Z",
                 "name": [
                     {
                         "language": "en",
@@ -1357,7 +1357,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:04.366Z",
+                "last_reported": "2026-12-11T16:25:29.285Z",
                 "name": [
                     {
                         "language": "en",
@@ -1376,9 +1376,9 @@
                         "text": "W 23rd/San Gabriel"
                     }
                 ],
-                "num_docks_available": 10,
+                "num_docks_available": 11,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 1,
+                "num_vehicles_available": 0,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -1408,7 +1408,7 @@
                 "station_id": "12",
                 "vehicle_docks_available": [
                     {
-                        "count": 10,
+                        "count": 11,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -1443,7 +1443,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1468,7 +1468,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:25.423Z",
+                "last_reported": "2026-12-11T16:25:52.154Z",
                 "name": [
                     {
                         "language": "en",
@@ -1487,9 +1487,9 @@
                         "text": "E 23rd/San Jacinto @ DKR Stadium"
                     }
                 ],
-                "num_docks_available": 18,
+                "num_docks_available": 16,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 5,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -1519,7 +1519,7 @@
                 "station_id": "13",
                 "vehicle_docks_available": [
                     {
-                        "count": 18,
+                        "count": 16,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -1554,7 +1554,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 5,
+                        "count": 7,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1579,7 +1579,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:52.286Z",
+                "last_reported": "2026-12-11T16:27:20.735Z",
                 "name": [
                     {
                         "language": "en",
@@ -1690,7 +1690,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:56.519Z",
+                "last_reported": "2026-12-11T16:27:12.222Z",
                 "name": [
                     {
                         "language": "en",
@@ -1709,9 +1709,9 @@
                         "text": "W 28th/Rio Grande"
                     }
                 ],
-                "num_docks_available": 17,
+                "num_docks_available": 16,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 3,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -1741,7 +1741,7 @@
                 "station_id": "15",
                 "vehicle_docks_available": [
                     {
-                        "count": 17,
+                        "count": 16,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -1776,7 +1776,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 2,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1801,7 +1801,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:27.695Z",
+                "last_reported": "2026-12-11T16:25:40.193Z",
                 "name": [
                     {
                         "language": "en",
@@ -1912,7 +1912,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:45.621Z",
+                "last_reported": "2026-12-11T16:25:18.099Z",
                 "name": [
                     {
                         "language": "en",
@@ -2023,7 +2023,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:41.941Z",
+                "last_reported": "2026-12-11T16:27:11.172Z",
                 "name": [
                     {
                         "language": "en",
@@ -2134,7 +2134,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:21.87Z",
+                "last_reported": "2026-12-11T16:26:49.553Z",
                 "name": [
                     {
                         "language": "en",
@@ -2245,7 +2245,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:37.967Z",
+                "last_reported": "2026-12-11T16:25:49.073Z",
                 "name": [
                     {
                         "language": "en",
@@ -2356,7 +2356,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:20.159Z",
+                "last_reported": "2026-12-11T16:26:48.72Z",
                 "name": [
                     {
                         "language": "en",
@@ -2467,7 +2467,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:33.59Z",
+                "last_reported": "2026-12-11T16:27:01.335Z",
                 "name": [
                     {
                         "language": "en",
@@ -2578,7 +2578,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:34.228Z",
+                "last_reported": "2026-12-11T16:27:03.386Z",
                 "name": [
                     {
                         "language": "en",
@@ -2689,7 +2689,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:03.877Z",
+                "last_reported": "2026-12-11T16:25:29.084Z",
                 "name": [
                     {
                         "language": "en",
@@ -2800,7 +2800,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:30.795Z",
+                "last_reported": "2026-12-11T16:26:58.318Z",
                 "name": [
                     {
                         "language": "en",
@@ -2911,7 +2911,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:14.998Z",
+                "last_reported": "2026-12-11T16:25:39.841Z",
                 "name": [
                     {
                         "language": "en",
@@ -3022,7 +3022,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:36.082Z",
+                "last_reported": "2026-12-11T16:27:03.304Z",
                 "name": [
                     {
                         "language": "en",
@@ -3133,7 +3133,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:19.403Z",
+                "last_reported": "2026-12-11T16:25:44.528Z",
                 "name": [
                     {
                         "language": "en",
@@ -3244,7 +3244,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:38.454Z",
+                "last_reported": "2026-12-11T16:27:05.429Z",
                 "name": [
                     {
                         "language": "en",
@@ -3355,7 +3355,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:24.502Z",
+                "last_reported": "2026-12-11T16:25:48.287Z",
                 "name": [
                     {
                         "language": "en",
@@ -3466,7 +3466,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:51.362Z",
+                "last_reported": "2026-12-11T16:26:19.578Z",
                 "name": [
                     {
                         "language": "en",
@@ -3577,7 +3577,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:07.874Z",
+                "last_reported": "2026-12-11T16:26:32.665Z",
                 "name": [
                     {
                         "language": "en",
@@ -3688,7 +3688,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:58.872Z",
+                "last_reported": "2026-12-11T16:25:24.563Z",
                 "name": [
                     {
                         "language": "en",
@@ -3799,7 +3799,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:05.36Z",
+                "last_reported": "2026-12-11T16:25:30.414Z",
                 "name": [
                     {
                         "language": "en",
@@ -3910,7 +3910,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:43.659Z",
+                "last_reported": "2026-12-11T16:26:10.428Z",
                 "name": [
                     {
                         "language": "en",
@@ -4021,7 +4021,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:50.425Z",
+                "last_reported": "2026-12-11T16:26:14.069Z",
                 "name": [
                     {
                         "language": "en",
@@ -4132,7 +4132,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:54.425Z",
+                "last_reported": "2026-12-11T16:27:12.744Z",
                 "name": [
                     {
                         "language": "en",
@@ -4243,7 +4243,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:35.167Z",
+                "last_reported": "2026-12-11T16:25:59.115Z",
                 "name": [
                     {
                         "language": "en",
@@ -4354,7 +4354,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:13.427Z",
+                "last_reported": "2026-12-11T16:25:27.23Z",
                 "name": [
                     {
                         "language": "en",
@@ -4465,7 +4465,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:26.985Z",
+                "last_reported": "2026-12-11T16:26:57.25Z",
                 "name": [
                     {
                         "language": "en",
@@ -4576,7 +4576,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:25.725Z",
+                "last_reported": "2026-12-11T16:25:50.117Z",
                 "name": [
                     {
                         "language": "en",
@@ -4687,7 +4687,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:19.896Z",
+                "last_reported": "2026-12-11T16:25:44.941Z",
                 "name": [
                     {
                         "language": "en",
@@ -4798,7 +4798,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:15.744Z",
+                "last_reported": "2026-12-11T16:26:45.156Z",
                 "name": [
                     {
                         "language": "en",
@@ -4909,7 +4909,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:36.079Z",
+                "last_reported": "2026-12-11T16:27:04.544Z",
                 "name": [
                     {
                         "language": "en",
@@ -5020,7 +5020,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:48.484Z",
+                "last_reported": "2026-12-11T16:27:18.913Z",
                 "name": [
                     {
                         "language": "en",
@@ -5132,7 +5132,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:09.725Z",
+                "last_reported": "2026-12-11T16:25:35.493Z",
                 "name": [
                     {
                         "language": "en",
@@ -5244,7 +5244,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:32.952Z",
+                "last_reported": "2026-12-11T16:27:00.486Z",
                 "name": [
                     {
                         "language": "en",
@@ -5355,7 +5355,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:07.935Z",
+                "last_reported": "2026-12-11T16:25:23.692Z",
                 "name": [
                     {
                         "language": "en",
@@ -5467,7 +5467,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:20.268Z",
+                "last_reported": "2026-12-11T16:26:48.779Z",
                 "name": [
                     {
                         "language": "en",
@@ -5578,7 +5578,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:24.908Z",
+                "last_reported": "2026-12-11T16:25:48.879Z",
                 "name": [
                     {
                         "language": "en",
@@ -5689,7 +5689,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:16.019Z",
+                "last_reported": "2026-12-11T16:25:42.373Z",
                 "name": [
                     {
                         "language": "en",
@@ -5800,7 +5800,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:05.684Z",
+                "last_reported": "2026-12-11T16:25:29.851Z",
                 "name": [
                     {
                         "language": "en",
@@ -5821,8 +5821,8 @@
                 ],
                 "num_docks_available": 16,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 3,
-                "num_vehicles_disabled": 0,
+                "num_vehicles_available": 2,
+                "num_vehicles_disabled": 1,
                 "rental_methods": [
                     "key",
                     "transitcard",
@@ -5886,7 +5886,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 3,
+                        "count": 2,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -5911,7 +5911,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:27.914Z",
+                "last_reported": "2026-12-11T16:26:56.419Z",
                 "name": [
                     {
                         "language": "en",
@@ -5930,9 +5930,9 @@
                         "text": "Guadalupe/West Mall @ University Co-op"
                     }
                 ],
-                "num_docks_available": 14,
+                "num_docks_available": 13,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 0,
+                "num_vehicles_available": 1,
                 "num_vehicles_disabled": 1,
                 "rental_methods": [
                     "key",
@@ -5962,7 +5962,7 @@
                 "station_id": "55",
                 "vehicle_docks_available": [
                     {
-                        "count": 14,
+                        "count": 13,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -5997,7 +5997,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -6022,7 +6022,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:08.474Z",
+                "last_reported": "2026-12-11T16:25:34.386Z",
                 "name": [
                     {
                         "language": "en",
@@ -6133,7 +6133,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:33.109Z",
+                "last_reported": "2026-12-11T16:27:00.422Z",
                 "name": [
                     {
                         "language": "en",
@@ -6244,7 +6244,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:15.048Z",
+                "last_reported": "2026-12-11T16:26:42.921Z",
                 "name": [
                     {
                         "language": "en",
@@ -6355,7 +6355,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:30.937Z",
+                "last_reported": "2026-12-11T16:27:00.897Z",
                 "name": [
                     {
                         "language": "en",
@@ -6466,7 +6466,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:22.527Z",
+                "last_reported": "2026-12-11T16:26:50.673Z",
                 "name": [
                     {
                         "language": "en",
@@ -6577,7 +6577,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:38.387Z",
+                "last_reported": "2026-12-11T16:27:05.749Z",
                 "name": [
                     {
                         "language": "en",
@@ -6688,7 +6688,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:02.487Z",
+                "last_reported": "2026-12-11T16:26:28.903Z",
                 "name": [
                     {
                         "language": "en",
@@ -6799,7 +6799,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:33.514Z",
+                "last_reported": "2026-12-11T16:27:04.162Z",
                 "name": [
                     {
                         "language": "en",
@@ -6910,7 +6910,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:13.256Z",
+                "last_reported": "2026-12-11T16:26:42.43Z",
                 "name": [
                     {
                         "language": "en",
@@ -7021,7 +7021,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:00.829Z",
+                "last_reported": "2026-12-11T16:26:25.15Z",
                 "name": [
                     {
                         "language": "en",
@@ -7132,7 +7132,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:52.384Z",
+                "last_reported": "2026-12-11T16:27:20.596Z",
                 "name": [
                     {
                         "language": "en",
@@ -7243,7 +7243,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:05.986Z",
+                "last_reported": "2026-12-11T16:26:29.71Z",
                 "name": [
                     {
                         "language": "en",
@@ -7354,7 +7354,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:49.587Z",
+                "last_reported": "2026-12-11T16:26:13.815Z",
                 "name": [
                     {
                         "language": "en",
@@ -7465,7 +7465,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:18.067Z",
+                "last_reported": "2026-12-11T16:26:45.57Z",
                 "name": [
                     {
                         "language": "en",
@@ -7484,9 +7484,9 @@
                         "text": "South Congress @ Bouldin Creek"
                     }
                 ],
-                "num_docks_available": 13,
+                "num_docks_available": 15,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 0,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -7516,7 +7516,7 @@
                 "station_id": "69",
                 "vehicle_docks_available": [
                     {
-                        "count": 13,
+                        "count": 15,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -7551,7 +7551,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 2,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -7576,7 +7576,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:53.562Z",
+                "last_reported": "2026-12-11T16:26:19.307Z",
                 "name": [
                     {
                         "language": "en",
@@ -7687,7 +7687,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:34.597Z",
+                "last_reported": "2026-12-11T16:27:02.989Z",
                 "name": [
                     {
                         "language": "en",
@@ -7798,7 +7798,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:32.76Z",
+                "last_reported": "2026-12-11T16:27:02.598Z",
                 "name": [
                     {
                         "language": "en",
@@ -7909,7 +7909,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:14.883Z",
+                "last_reported": "2026-12-11T16:26:39.116Z",
                 "name": [
                     {
                         "language": "en",
@@ -8020,7 +8020,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:09.104Z",
+                "last_reported": "2026-12-11T16:26:33.643Z",
                 "name": [
                     {
                         "language": "en",
@@ -8131,7 +8131,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:28.984Z",
+                "last_reported": "2026-12-11T16:26:56.959Z",
                 "name": [
                     {
                         "language": "en",
@@ -8242,7 +8242,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:36.698Z",
+                "last_reported": "2026-12-11T16:27:04.953Z",
                 "name": [
                     {
                         "language": "en",
@@ -8353,7 +8353,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:24.467Z",
+                "last_reported": "2026-12-11T16:25:48.386Z",
                 "name": [
                     {
                         "language": "en",
@@ -8464,7 +8464,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:53.237Z",
+                "last_reported": "2026-12-11T16:26:18.41Z",
                 "name": [
                     {
                         "language": "en",
@@ -8483,9 +8483,9 @@
                         "text": "BRG/Jester Circle"
                     }
                 ],
-                "num_docks_available": 15,
+                "num_docks_available": 16,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 1,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -8515,7 +8515,7 @@
                 "station_id": "8",
                 "vehicle_docks_available": [
                     {
-                        "count": 15,
+                        "count": 16,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -8550,7 +8550,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 2,
+                        "count": 1,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -8575,7 +8575,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:13.487Z",
+                "last_reported": "2026-12-11T16:26:39.353Z",
                 "name": [
                     {
                         "language": "en",
@@ -8687,7 +8687,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:52.652Z",
+                "last_reported": "2026-12-11T16:27:21.204Z",
                 "name": [
                     {
                         "language": "en",
@@ -8799,7 +8799,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:11.019Z",
+                "last_reported": "2026-12-11T16:26:40.017Z",
                 "name": [
                     {
                         "language": "en",
@@ -8818,9 +8818,9 @@
                         "text": "W 21st/University"
                     }
                 ],
-                "num_docks_available": 12,
+                "num_docks_available": 10,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 6,
+                "num_vehicles_available": 8,
                 "num_vehicles_disabled": 1,
                 "rental_methods": [
                     "key",
@@ -8850,7 +8850,7 @@
                 "station_id": "9",
                 "vehicle_docks_available": [
                     {
-                        "count": 12,
+                        "count": 10,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -8885,7 +8885,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 6,
+                        "count": 8,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -8911,7 +8911,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:40.554Z",
+                "last_reported": "2026-12-11T16:26:58.498Z",
                 "name": [
                     {
                         "language": "en",
@@ -9024,7 +9024,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:26.252Z",
+                "last_reported": "2026-12-11T16:25:41.858Z",
                 "name": [
                     {
                         "language": "en",
@@ -9137,7 +9137,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:52.962Z",
+                "last_reported": "2026-12-11T16:26:12.85Z",
                 "name": [
                     {
                         "language": "en",
@@ -9250,7 +9250,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:32.751Z",
+                "last_reported": "2026-12-11T16:27:01.253Z",
                 "name": [
                     {
                         "language": "en",
@@ -9363,7 +9363,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:45.97Z",
+                "last_reported": "2026-12-11T16:27:05.049Z",
                 "name": [
                     {
                         "language": "en",
@@ -9476,7 +9476,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:45.111Z",
+                "last_reported": "2026-12-11T16:27:03.289Z",
                 "name": [
                     {
                         "language": "en",
@@ -9589,7 +9589,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:42.059Z",
+                "last_reported": "2026-12-11T16:27:01.802Z",
                 "name": [
                     {
                         "language": "en",
@@ -9702,7 +9702,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:14:04.48Z",
+                "last_reported": "2026-12-11T16:26:29.699Z",
                 "name": [
                     {
                         "language": "en",
@@ -9815,7 +9815,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:13:35.554Z",
+                "last_reported": "2026-12-11T16:25:50.4Z",
                 "name": [
                     {
                         "language": "en",
@@ -9834,9 +9834,9 @@
                         "text": "E 5th/Broadway"
                     }
                 ],
-                "num_docks_available": 15,
+                "num_docks_available": 14,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
+                "num_vehicles_available": 5,
                 "num_vehicles_disabled": 0,
                 "post_code": "78702",
                 "rental_methods": [
@@ -9867,7 +9867,7 @@
                 "station_id": "98",
                 "vehicle_docks_available": [
                     {
-                        "count": 15,
+                        "count": 14,
                         "vehicle_type_ids": [
                             "EFIT",
                             "BOOST",
@@ -9902,7 +9902,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 4,
+                        "count": 5,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -9927,7 +9927,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-11T16:12:27.84Z",
+                "last_reported": "2026-12-11T16:26:46.755Z",
                 "name": [
                     {
                         "language": "en",
@@ -10025,13 +10025,13 @@
     ],
     "gbfs": {
         "station_information": {
-            "last_updated": "2026-12-11T16:14:25Z",
-            "ttl": 26,
+            "last_updated": "2026-12-11T16:27:32Z",
+            "ttl": 19,
             "version": "3.0"
         },
         "station_status": {
-            "last_updated": "2026-12-11T16:14:26Z",
-            "ttl": 19,
+            "last_updated": "2026-12-11T16:27:33Z",
+            "ttl": 18,
             "version": "3.0"
         }
     },
