@@ -1,25 +1,24 @@
 {
-    "run_finished_at": "2026-12-16T15:52:13.472255+00:00",
-    "run_started_at": "2026-12-16T15:51:30.044401+00:00",
+    "run_finished_at": "2026-12-16T22:02:29.393523+00:00",
+    "run_started_at": "2026-12-16T22:01:17.030411+00:00",
     "systems": [
         {
             "attempts": 1,
             "consecutive_unavailable": 80,
-            "error_kind": "unavailable",
-            "error_type": "EmptyStationFeedError",
-            "finished_at": "2026-12-16T15:51:30.273643+00:00",
+            "error_type": "HTTPError",
+            "finished_at": "2026-12-16T22:01:32.638549+00:00",
             "gbfs_system_id": "lillestrom",
-            "last_probe_at": "2026-12-16T15:51:30.273643+00:00",
-            "last_unavailable_at": "2026-12-16T15:51:30.273643+00:00",
+            "http_status": 500,
+            "last_probe_at": "2026-12-16T22:01:32.638549+00:00",
             "lifecycle": "paused",
-            "next_probe_at": "2026-12-16T21:51:30.044401+00:00",
+            "next_probe_at": "2026-12-17T04:01:17.030411+00:00",
             "paused_at": "2026-12-11T19:39:21.913541+00:00",
             "provider": "JCDecaux",
             "provider_slug": "jcdecaux",
             "scrape_mode": "probe",
             "source_id": "gbfs:lillestrom",
-            "started_at": "2026-12-16T15:51:30.198206+00:00",
-            "status": "paused"
+            "started_at": "2026-12-16T22:01:32.550548+00:00",
+            "status": "error"
         }
     ]
 }
