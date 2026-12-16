@@ -17,7 +17,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:31.235Z",
+                "last_reported": "2026-12-16T19:38:50.756Z",
                 "name": [
                     {
                         "language": "en",
@@ -41,9 +41,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 12,
+                "num_docks_available": 13,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 3,
+                "num_vehicles_available": 2,
                 "num_vehicles_disabled": 0,
                 "post_code": "20014",
                 "rental_methods": [
@@ -78,7 +78,128 @@
                 "station_id": "10",
                 "vehicle_docks_available": [
                     {
-                        "count": 12,
+                        "count": 13,
+                        "vehicle_type_ids": [
+                            "FIT",
+                            "EFIT",
+                            "BOOST"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 15,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 2,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "BOOST"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "EFIT"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
+                    -1.9753223090705818,
+                    43.32285888680954
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "address": "San Francisco Kalea, 1",
+                "capacity": 15,
+                "external_id": "e2646e40-ddbb-11ef-a6c0-0af6ffe930c9",
+                "is_charging_station": false,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2026-12-16T19:38:50.227Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
+                    },
+                    {
+                        "language": "es",
+                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
+                    },
+                    {
+                        "language": "eu",
+                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
+                    }
+                ],
+                "num_bikes_overflow": 0,
+                "num_docks_available": 11,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 3,
+                "num_vehicles_disabled": 1,
+                "post_code": "20001",
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": "GR3"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "GR3"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "GR3"
+                    },
+                    {
+                        "language": "es",
+                        "text": "GR3"
+                    },
+                    {
+                        "language": "eu",
+                        "text": "GR3"
+                    }
+                ],
+                "station_id": "11",
+                "vehicle_docks_available": [
+                    {
+                        "count": 11,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -124,127 +245,6 @@
         {
             "geometry": {
                 "coordinates": [
-                    -1.9753223090705818,
-                    43.32285888680954
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "address": "San Francisco Kalea, 1",
-                "capacity": 15,
-                "external_id": "e2646e40-ddbb-11ef-a6c0-0af6ffe930c9",
-                "is_charging_station": false,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:34.402Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
-                    },
-                    {
-                        "language": "es",
-                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
-                    },
-                    {
-                        "language": "eu",
-                        "text": "11 - SAN FRANTZISKO-IPARRAGIRRE"
-                    }
-                ],
-                "num_bikes_overflow": 0,
-                "num_docks_available": 10,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
-                "num_vehicles_disabled": 1,
-                "post_code": "20001",
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": "GR3"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "GR3"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "GR3"
-                    },
-                    {
-                        "language": "es",
-                        "text": "GR3"
-                    },
-                    {
-                        "language": "eu",
-                        "text": "GR3"
-                    }
-                ],
-                "station_id": "11",
-                "vehicle_docks_available": [
-                    {
-                        "count": 10,
-                        "vehicle_type_ids": [
-                            "FIT",
-                            "EFIT",
-                            "BOOST"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 15,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 4,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "BOOST"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "EFIT"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
                     -1.9734499999999997,
                     43.324109
                 ],
@@ -259,7 +259,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:30.919Z",
+                "last_reported": "2026-12-16T19:38:39.123Z",
                 "name": [
                     {
                         "language": "en",
@@ -283,9 +283,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 12,
+                "num_docks_available": 13,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 7,
+                "num_vehicles_available": 6,
                 "num_vehicles_disabled": 1,
                 "post_code": "20002",
                 "rental_methods": [
@@ -320,7 +320,7 @@
                 "station_id": "12",
                 "vehicle_docks_available": [
                     {
-                        "count": 12,
+                        "count": 13,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -355,7 +355,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -380,7 +380,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:26.259Z",
+                "last_reported": "2026-12-16T19:38:41.546Z",
                 "name": [
                     {
                         "language": "en",
@@ -404,9 +404,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 9,
+                "num_docks_available": 10,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 9,
+                "num_vehicles_available": 8,
                 "num_vehicles_disabled": 1,
                 "post_code": "20002",
                 "rental_methods": [
@@ -441,7 +441,7 @@
                 "station_id": "13",
                 "vehicle_docks_available": [
                     {
-                        "count": 9,
+                        "count": 10,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -476,7 +476,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -501,7 +501,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:45.911Z",
+                "last_reported": "2026-12-16T19:38:07.509Z",
                 "name": [
                     {
                         "language": "en",
@@ -525,9 +525,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 7,
+                "num_docks_available": 8,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 8,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "post_code": "20001",
                 "rental_methods": [
@@ -562,7 +562,7 @@
                 "station_id": "14",
                 "vehicle_docks_available": [
                     {
-                        "count": 7,
+                        "count": 8,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -589,7 +589,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 8,
+                        "count": 7,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -622,7 +622,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:01.475Z",
+                "last_reported": "2026-12-16T19:38:20.215Z",
                 "name": [
                     {
                         "language": "en",
@@ -646,9 +646,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 10,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
+                "num_vehicles_available": 2,
                 "num_vehicles_disabled": 1,
                 "post_code": "20001",
                 "rental_methods": [
@@ -683,7 +683,7 @@
                 "station_id": "15",
                 "vehicle_docks_available": [
                     {
-                        "count": 10,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -710,7 +710,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 4,
+                        "count": 2,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -743,7 +743,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:26.812Z",
+                "last_reported": "2026-12-16T19:37:47.561Z",
                 "name": [
                     {
                         "language": "en",
@@ -767,9 +767,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 10,
+                "num_docks_available": 8,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 5,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "post_code": "20013",
                 "rental_methods": [
@@ -833,7 +833,7 @@
                 "station_id": "16",
                 "vehicle_docks_available": [
                     {
-                        "count": 10,
+                        "count": 8,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -860,7 +860,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -868,7 +868,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 5,
+                        "count": 6,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -909,7 +909,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:48.337Z",
+                "last_reported": "2026-12-16T19:38:56.33Z",
                 "name": [
                     {
                         "language": "en",
@@ -933,9 +933,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 18,
+                "num_docks_available": 17,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 1,
+                "num_vehicles_available": 2,
                 "num_vehicles_disabled": 1,
                 "post_code": "20015",
                 "rental_methods": [
@@ -970,7 +970,7 @@
                 "station_id": "17",
                 "vehicle_docks_available": [
                     {
-                        "count": 18,
+                        "count": 17,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -1005,7 +1005,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 2,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1030,7 +1030,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:40.982Z",
+                "last_reported": "2026-12-16T19:38:59.104Z",
                 "name": [
                     {
                         "language": "en",
@@ -1054,9 +1054,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 5,
+                "num_docks_available": 6,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 10,
+                "num_vehicles_available": 9,
                 "num_vehicles_disabled": 0,
                 "post_code": "20012",
                 "rental_methods": [
@@ -1091,7 +1091,7 @@
                 "station_id": "18",
                 "vehicle_docks_available": [
                     {
-                        "count": 5,
+                        "count": 6,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -1126,7 +1126,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1151,7 +1151,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:18.924Z",
+                "last_reported": "2026-12-16T19:37:25.993Z",
                 "name": [
                     {
                         "language": "en",
@@ -1239,7 +1239,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 11,
+                        "count": 12,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -1247,7 +1247,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1272,7 +1272,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:32.784Z",
+                "last_reported": "2026-12-16T19:38:49.628Z",
                 "name": [
                     {
                         "language": "en",
@@ -1296,9 +1296,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 1,
+                "num_docks_available": 2,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 14,
+                "num_vehicles_available": 13,
                 "num_vehicles_disabled": 0,
                 "post_code": "20003",
                 "rental_methods": [
@@ -1333,7 +1333,7 @@
                 "station_id": "2",
                 "vehicle_docks_available": [
                     {
-                        "count": 1,
+                        "count": 2,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -1360,7 +1360,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 9,
+                        "count": 10,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -1368,7 +1368,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 5,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1393,7 +1393,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:52.478Z",
+                "last_reported": "2026-12-16T19:38:07.4Z",
                 "name": [
                     {
                         "language": "en",
@@ -1417,9 +1417,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 15,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "post_code": "20012",
                 "rental_methods": [
@@ -1454,7 +1454,7 @@
                 "station_id": "20",
                 "vehicle_docks_available": [
                     {
-                        "count": 15,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -1465,369 +1465,6 @@
                 "vehicle_docks_capacity": [
                     {
                         "count": 19,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 2,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "BOOST"
-                    },
-                    {
-                        "count": 2,
-                        "vehicle_type_id": "EFIT"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
-                    -1.971482,
-                    43.316996
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "address": "Virgen del Carmen Kalea, 15",
-                "capacity": 20,
-                "external_id": "e2659999-ddbb-11ef-a6c0-0af6ffe930c9",
-                "is_charging_station": true,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:32.305Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
-                    },
-                    {
-                        "language": "es",
-                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
-                    },
-                    {
-                        "language": "eu",
-                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
-                    }
-                ],
-                "num_bikes_overflow": 0,
-                "num_docks_available": 9,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 9,
-                "num_vehicles_disabled": 2,
-                "post_code": "20012",
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": "EG2e"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "EG2e"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "EG2e"
-                    },
-                    {
-                        "language": "es",
-                        "text": "EG2e"
-                    },
-                    {
-                        "language": "eu",
-                        "text": "EG2e"
-                    }
-                ],
-                "station_id": "21",
-                "vehicle_docks_available": [
-                    {
-                        "count": 9,
-                        "vehicle_type_ids": [
-                            "FIT",
-                            "EFIT",
-                            "BOOST"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 20,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 1,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "BOOST"
-                    },
-                    {
-                        "count": 8,
-                        "vehicle_type_id": "EFIT"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
-                    -1.980445,
-                    43.311191
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "address": "Antso Jakituna Hiribidea, 2",
-                "capacity": 12,
-                "external_id": "e2659c8a-ddbb-11ef-a6c0-0af6ffe930c9",
-                "is_charging_station": false,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:31.931Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
-                    },
-                    {
-                        "language": "es",
-                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
-                    },
-                    {
-                        "language": "eu",
-                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
-                    }
-                ],
-                "num_bikes_overflow": 0,
-                "num_docks_available": 6,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 5,
-                "num_vehicles_disabled": 1,
-                "post_code": "20010",
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": "AM1"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "AM1"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "AM1"
-                    },
-                    {
-                        "language": "es",
-                        "text": "AM1"
-                    },
-                    {
-                        "language": "eu",
-                        "text": "AM1"
-                    }
-                ],
-                "station_id": "22",
-                "vehicle_docks_available": [
-                    {
-                        "count": 6,
-                        "vehicle_type_ids": [
-                            "FIT",
-                            "EFIT",
-                            "BOOST"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 12,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 3,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "BOOST"
-                    },
-                    {
-                        "count": 2,
-                        "vehicle_type_id": "EFIT"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
-                    -1.982912,
-                    43.308504
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "address": "Morlans Pasealekua, 1",
-                "capacity": 15,
-                "external_id": "e265a163-ddbb-11ef-a6c0-0af6ffe930c9",
-                "is_charging_station": false,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:27.029Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "24 - MORLANS"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "24 - MORLANS"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "24 - MORLANS"
-                    },
-                    {
-                        "language": "es",
-                        "text": "24 - MORLANS"
-                    },
-                    {
-                        "language": "eu",
-                        "text": "24 - MORLANS"
-                    }
-                ],
-                "num_bikes_overflow": 0,
-                "num_docks_available": 7,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 7,
-                "num_vehicles_disabled": 1,
-                "post_code": "20009",
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": "AM4"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "AM4"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "AM4"
-                    },
-                    {
-                        "language": "es",
-                        "text": "AM4"
-                    },
-                    {
-                        "language": "eu",
-                        "text": "AM4"
-                    }
-                ],
-                "station_id": "24",
-                "vehicle_docks_available": [
-                    {
-                        "count": 7,
-                        "vehicle_type_ids": [
-                            "FIT",
-                            "EFIT",
-                            "BOOST"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 15,
                         "vehicle_type_ids": [
                             "ASTRO",
                             "BOOST",
@@ -1863,6 +1500,369 @@
         {
             "geometry": {
                 "coordinates": [
+                    -1.971482,
+                    43.316996
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "address": "Virgen del Carmen Kalea, 15",
+                "capacity": 20,
+                "external_id": "e2659999-ddbb-11ef-a6c0-0af6ffe930c9",
+                "is_charging_station": true,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2026-12-16T19:38:39.914Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
+                    },
+                    {
+                        "language": "es",
+                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
+                    },
+                    {
+                        "language": "eu",
+                        "text": "21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN"
+                    }
+                ],
+                "num_bikes_overflow": 0,
+                "num_docks_available": 7,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 11,
+                "num_vehicles_disabled": 2,
+                "post_code": "20012",
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": "EG2e"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "EG2e"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "EG2e"
+                    },
+                    {
+                        "language": "es",
+                        "text": "EG2e"
+                    },
+                    {
+                        "language": "eu",
+                        "text": "EG2e"
+                    }
+                ],
+                "station_id": "21",
+                "vehicle_docks_available": [
+                    {
+                        "count": 7,
+                        "vehicle_type_ids": [
+                            "FIT",
+                            "EFIT",
+                            "BOOST"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 20,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 2,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "BOOST"
+                    },
+                    {
+                        "count": 9,
+                        "vehicle_type_id": "EFIT"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
+                    -1.980445,
+                    43.311191
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "address": "Antso Jakituna Hiribidea, 2",
+                "capacity": 12,
+                "external_id": "e2659c8a-ddbb-11ef-a6c0-0af6ffe930c9",
+                "is_charging_station": false,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2026-12-16T19:38:47.566Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
+                    },
+                    {
+                        "language": "es",
+                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
+                    },
+                    {
+                        "language": "eu",
+                        "text": "22 - ANTSO JAKITUNA / SANCHO EL SABIO"
+                    }
+                ],
+                "num_bikes_overflow": 0,
+                "num_docks_available": 7,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 4,
+                "num_vehicles_disabled": 1,
+                "post_code": "20010",
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": "AM1"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "AM1"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "AM1"
+                    },
+                    {
+                        "language": "es",
+                        "text": "AM1"
+                    },
+                    {
+                        "language": "eu",
+                        "text": "AM1"
+                    }
+                ],
+                "station_id": "22",
+                "vehicle_docks_available": [
+                    {
+                        "count": 7,
+                        "vehicle_type_ids": [
+                            "FIT",
+                            "EFIT",
+                            "BOOST"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 12,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 3,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "BOOST"
+                    },
+                    {
+                        "count": 1,
+                        "vehicle_type_id": "EFIT"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
+                    -1.982912,
+                    43.308504
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "address": "Morlans Pasealekua, 1",
+                "capacity": 15,
+                "external_id": "e265a163-ddbb-11ef-a6c0-0af6ffe930c9",
+                "is_charging_station": false,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2026-12-16T19:37:41.678Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "24 - MORLANS"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "24 - MORLANS"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "24 - MORLANS"
+                    },
+                    {
+                        "language": "es",
+                        "text": "24 - MORLANS"
+                    },
+                    {
+                        "language": "eu",
+                        "text": "24 - MORLANS"
+                    }
+                ],
+                "num_bikes_overflow": 0,
+                "num_docks_available": 9,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 5,
+                "num_vehicles_disabled": 1,
+                "post_code": "20009",
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": "AM4"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "AM4"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "AM4"
+                    },
+                    {
+                        "language": "es",
+                        "text": "AM4"
+                    },
+                    {
+                        "language": "eu",
+                        "text": "AM4"
+                    }
+                ],
+                "station_id": "24",
+                "vehicle_docks_available": [
+                    {
+                        "count": 9,
+                        "vehicle_type_ids": [
+                            "FIT",
+                            "EFIT",
+                            "BOOST"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 15,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 3,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "BOOST"
+                    },
+                    {
+                        "count": 2,
+                        "vehicle_type_id": "EFIT"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
                     -1.9787049312133709,
                     43.30811917810953
                 ],
@@ -1877,7 +1877,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:41.181Z",
+                "last_reported": "2026-12-16T19:37:56.605Z",
                 "name": [
                     {
                         "language": "en",
@@ -1901,9 +1901,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 13,
+                "num_docks_available": 14,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 1,
+                "num_vehicles_available": 0,
                 "num_vehicles_disabled": 1,
                 "post_code": "20010",
                 "rental_methods": [
@@ -1938,7 +1938,7 @@
                 "station_id": "25",
                 "vehicle_docks_available": [
                     {
-                        "count": 13,
+                        "count": 14,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -1973,7 +1973,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -1998,7 +1998,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:34.767Z",
+                "last_reported": "2026-12-16T19:37:50.575Z",
                 "name": [
                     {
                         "language": "en",
@@ -2119,7 +2119,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:39.151Z",
+                "last_reported": "2026-12-16T19:37:55.301Z",
                 "name": [
                     {
                         "language": "en",
@@ -2143,9 +2143,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 6,
+                "num_docks_available": 2,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 13,
+                "num_vehicles_available": 17,
                 "num_vehicles_disabled": 0,
                 "post_code": "20010",
                 "rental_methods": [
@@ -2180,7 +2180,7 @@
                 "station_id": "27",
                 "vehicle_docks_available": [
                     {
-                        "count": 6,
+                        "count": 2,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -2215,7 +2215,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 4,
+                        "count": 8,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -2240,7 +2240,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:01.404Z",
+                "last_reported": "2026-12-16T19:39:09.817Z",
                 "name": [
                     {
                         "language": "en",
@@ -2264,9 +2264,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 5,
+                "num_docks_available": 4,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 14,
+                "num_vehicles_available": 15,
                 "num_vehicles_disabled": 1,
                 "post_code": "20011",
                 "rental_methods": [
@@ -2301,7 +2301,7 @@
                 "station_id": "28",
                 "vehicle_docks_available": [
                     {
-                        "count": 5,
+                        "count": 4,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -2328,7 +2328,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 14,
+                        "count": 15,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -2361,7 +2361,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:32.078Z",
+                "last_reported": "2026-12-16T19:38:47.744Z",
                 "name": [
                     {
                         "language": "en",
@@ -2385,9 +2385,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 10,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 9,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "post_code": "20011",
                 "rental_methods": [
@@ -2422,7 +2422,7 @@
                 "station_id": "29",
                 "vehicle_docks_available": [
                     {
-                        "count": 10,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -2457,7 +2457,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 4,
+                        "count": 2,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -2482,7 +2482,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:05.203Z",
+                "last_reported": "2026-12-16T19:37:20.972Z",
                 "name": [
                     {
                         "language": "en",
@@ -2603,7 +2603,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:33.697Z",
+                "last_reported": "2026-12-16T19:38:41.166Z",
                 "name": [
                     {
                         "language": "en",
@@ -2627,9 +2627,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 18,
+                "num_docks_available": 16,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 4,
                 "num_vehicles_disabled": 0,
                 "post_code": "20014",
                 "rental_methods": [
@@ -2664,7 +2664,7 @@
                 "station_id": "30",
                 "vehicle_docks_available": [
                     {
-                        "count": 18,
+                        "count": 16,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -2699,7 +2699,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 0,
+                        "count": 2,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -2724,7 +2724,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:42.329Z",
+                "last_reported": "2026-12-16T19:39:04.586Z",
                 "name": [
                     {
                         "language": "en",
@@ -2748,9 +2748,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 8,
+                "num_docks_available": 5,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 11,
+                "num_vehicles_available": 14,
                 "num_vehicles_disabled": 0,
                 "post_code": "20014",
                 "rental_methods": [
@@ -2814,7 +2814,7 @@
                 "station_id": "31",
                 "vehicle_docks_available": [
                     {
-                        "count": 8,
+                        "count": 5,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -2841,7 +2841,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 5,
+                        "count": 6,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -2849,7 +2849,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 6,
+                        "count": 8,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -2890,7 +2890,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:02.121Z",
+                "last_reported": "2026-12-16T19:37:21.592Z",
                 "name": [
                     {
                         "language": "en",
@@ -2914,9 +2914,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 12,
+                "num_docks_available": 13,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 3,
+                "num_vehicles_available": 2,
                 "num_vehicles_disabled": 0,
                 "post_code": "20014",
                 "rental_methods": [
@@ -2988,7 +2988,7 @@
                 "station_id": "32",
                 "vehicle_docks_available": [
                     {
-                        "count": 12,
+                        "count": 13,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -3023,7 +3023,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -3064,7 +3064,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:34.419Z",
+                "last_reported": "2026-12-16T19:38:47.833Z",
                 "name": [
                     {
                         "language": "en",
@@ -3185,7 +3185,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:27.367Z",
+                "last_reported": "2026-12-16T19:38:41.768Z",
                 "name": [
                     {
                         "language": "en",
@@ -3352,7 +3352,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:14.031Z",
+                "last_reported": "2026-12-16T19:38:26.604Z",
                 "name": [
                     {
                         "language": "en",
@@ -3518,7 +3518,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:59.366Z",
+                "last_reported": "2026-12-16T19:38:07.201Z",
                 "name": [
                     {
                         "language": "en",
@@ -3639,7 +3639,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:40.727Z",
+                "last_reported": "2026-12-16T19:37:54.308Z",
                 "name": [
                     {
                         "language": "en",
@@ -3665,8 +3665,8 @@
                 "num_bikes_overflow": 0,
                 "num_docks_available": 17,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 0,
-                "num_vehicles_disabled": 2,
+                "num_vehicles_available": 1,
+                "num_vehicles_disabled": 1,
                 "post_code": "20009",
                 "rental_methods": [
                     "key",
@@ -3776,7 +3776,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -3817,7 +3817,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:11.669Z",
+                "last_reported": "2026-12-16T19:38:30.243Z",
                 "name": [
                     {
                         "language": "en",
@@ -3841,9 +3841,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 3,
+                "num_docks_available": 4,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 11,
+                "num_vehicles_available": 10,
                 "num_vehicles_disabled": 0,
                 "post_code": "20008",
                 "rental_methods": [
@@ -3878,7 +3878,7 @@
                 "station_id": "38",
                 "vehicle_docks_available": [
                     {
-                        "count": 3,
+                        "count": 4,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -3913,7 +3913,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -3938,7 +3938,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:06.892Z",
+                "last_reported": "2026-12-16T19:38:14.322Z",
                 "name": [
                     {
                         "language": "en",
@@ -3962,9 +3962,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 12,
+                "num_docks_available": 11,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 3,
+                "num_vehicles_available": 4,
                 "num_vehicles_disabled": 0,
                 "post_code": "20018",
                 "rental_methods": [
@@ -3999,7 +3999,7 @@
                 "station_id": "39",
                 "vehicle_docks_available": [
                     {
-                        "count": 12,
+                        "count": 11,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -4034,7 +4034,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -4059,7 +4059,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:12.004Z",
+                "last_reported": "2026-12-16T19:37:22.958Z",
                 "name": [
                     {
                         "language": "en",
@@ -4083,9 +4083,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 13,
+                "num_docks_available": 14,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
+                "num_vehicles_available": 3,
                 "num_vehicles_disabled": 2,
                 "post_code": "20004",
                 "rental_methods": [
@@ -4120,7 +4120,7 @@
                 "station_id": "4",
                 "vehicle_docks_available": [
                     {
-                        "count": 13,
+                        "count": 14,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -4155,7 +4155,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -4180,7 +4180,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:05.655Z",
+                "last_reported": "2026-12-16T19:37:19.95Z",
                 "name": [
                     {
                         "language": "en",
@@ -4204,9 +4204,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 21,
+                "num_docks_available": 22,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 1,
+                "num_vehicles_available": 0,
                 "num_vehicles_disabled": 2,
                 "post_code": "20018",
                 "rental_methods": [
@@ -4241,7 +4241,7 @@
                 "station_id": "40",
                 "vehicle_docks_available": [
                     {
-                        "count": 21,
+                        "count": 22,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -4268,7 +4268,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -4301,7 +4301,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:01.75Z",
+                "last_reported": "2026-12-16T19:38:08.541Z",
                 "name": [
                     {
                         "language": "en",
@@ -4422,7 +4422,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:39.551Z",
+                "last_reported": "2026-12-16T19:39:02.76Z",
                 "name": [
                     {
                         "language": "en",
@@ -4446,9 +4446,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 15,
+                "num_docks_available": 12,
                 "num_docks_disabled": 1,
-                "num_vehicles_available": 3,
+                "num_vehicles_available": 6,
                 "num_vehicles_disabled": 0,
                 "post_code": "20018",
                 "rental_methods": [
@@ -4483,7 +4483,7 @@
                 "station_id": "42",
                 "vehicle_docks_available": [
                     {
-                        "count": 15,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -4510,7 +4510,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -4518,7 +4518,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 3,
+                        "count": 5,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -4543,7 +4543,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:15.844Z",
+                "last_reported": "2026-12-16T19:37:31.421Z",
                 "name": [
                     {
                         "language": "en",
@@ -4567,9 +4567,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 14,
+                "num_docks_available": 15,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 1,
                 "num_vehicles_disabled": 1,
                 "post_code": "20018",
                 "rental_methods": [
@@ -4604,7 +4604,7 @@
                 "station_id": "43",
                 "vehicle_docks_available": [
                     {
-                        "count": 14,
+                        "count": 15,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -4639,7 +4639,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 2,
+                        "count": 1,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -4664,7 +4664,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:21.457Z",
+                "last_reported": "2026-12-16T19:37:36.287Z",
                 "name": [
                     {
                         "language": "en",
@@ -4785,7 +4785,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:19.185Z",
+                "last_reported": "2026-12-16T19:37:35.842Z",
                 "name": [
                     {
                         "language": "en",
@@ -4809,9 +4809,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 13,
+                "num_docks_available": 14,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 1,
                 "num_vehicles_disabled": 0,
                 "post_code": "20018",
                 "rental_methods": [
@@ -4846,7 +4846,7 @@
                 "station_id": "45",
                 "vehicle_docks_available": [
                     {
-                        "count": 13,
+                        "count": 14,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -4881,7 +4881,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -4906,7 +4906,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:58.917Z",
+                "last_reported": "2026-12-16T19:38:13.883Z",
                 "name": [
                     {
                         "language": "en",
@@ -5027,7 +5027,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:21.84Z",
+                "last_reported": "2026-12-16T19:38:37.386Z",
                 "name": [
                     {
                         "language": "en",
@@ -5051,10 +5051,10 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 9,
+                "num_docks_available": 8,
                 "num_docks_disabled": 0,
                 "num_vehicles_available": 10,
-                "num_vehicles_disabled": 3,
+                "num_vehicles_disabled": 4,
                 "post_code": "20003",
                 "rental_methods": [
                     "key",
@@ -5088,7 +5088,7 @@
                 "station_id": "47",
                 "vehicle_docks_available": [
                     {
-                        "count": 9,
+                        "count": 8,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -5148,7 +5148,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:03.323Z",
+                "last_reported": "2026-12-16T19:37:19.495Z",
                 "name": [
                     {
                         "language": "en",
@@ -5172,9 +5172,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 9,
+                "num_docks_available": 10,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 5,
+                "num_vehicles_available": 4,
                 "num_vehicles_disabled": 1,
                 "post_code": "20005",
                 "rental_methods": [
@@ -5209,7 +5209,7 @@
                 "station_id": "5",
                 "vehicle_docks_available": [
                     {
-                        "count": 9,
+                        "count": 10,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -5236,7 +5236,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 5,
+                        "count": 4,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -5269,7 +5269,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:39.848Z",
+                "last_reported": "2026-12-16T19:37:55.411Z",
                 "name": [
                     {
                         "language": "en",
@@ -5390,7 +5390,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:03.048Z",
+                "last_reported": "2026-12-16T19:37:17.72Z",
                 "name": [
                     {
                         "language": "en",
@@ -5556,7 +5556,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:49.319Z",
+                "last_reported": "2026-12-16T19:39:14.809Z",
                 "name": [
                     {
                         "language": "en",
@@ -5677,7 +5677,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:53.473Z",
+                "last_reported": "2026-12-16T19:37:15.152Z",
                 "name": [
                     {
                         "language": "en",
@@ -5798,7 +5798,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:14.612Z",
+                "last_reported": "2026-12-16T19:38:28.669Z",
                 "name": [
                     {
                         "language": "en",
@@ -5919,7 +5919,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:05.905Z",
+                "last_reported": "2026-12-16T19:38:19.618Z",
                 "name": [
                     {
                         "language": "en",
@@ -5943,9 +5943,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 6,
+                "num_docks_available": 5,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 9,
+                "num_vehicles_available": 10,
                 "num_vehicles_disabled": 0,
                 "post_code": "20016",
                 "rental_methods": [
@@ -5980,7 +5980,7 @@
                 "station_id": "59",
                 "vehicle_docks_available": [
                     {
-                        "count": 6,
+                        "count": 5,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -6015,7 +6015,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 2,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -6040,7 +6040,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:13.857Z",
+                "last_reported": "2026-12-16T19:37:21.087Z",
                 "name": [
                     {
                         "language": "en",
@@ -6064,9 +6064,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 8,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 7,
+                "num_vehicles_available": 8,
                 "num_vehicles_disabled": 1,
                 "post_code": "20005",
                 "rental_methods": [
@@ -6101,7 +6101,7 @@
                 "station_id": "6",
                 "vehicle_docks_available": [
                     {
-                        "count": 8,
+                        "count": 7,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -6136,7 +6136,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 2,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -6161,7 +6161,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:57.881Z",
+                "last_reported": "2026-12-16T19:39:13.682Z",
                 "name": [
                     {
                         "language": "en",
@@ -6185,9 +6185,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 2,
+                "num_docks_available": 1,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 14,
+                "num_vehicles_available": 15,
                 "num_vehicles_disabled": 3,
                 "post_code": "20018",
                 "rental_methods": [
@@ -6275,7 +6275,7 @@
                 "station_id": "60",
                 "vehicle_docks_available": [
                     {
-                        "count": 2,
+                        "count": 1,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -6310,7 +6310,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 5,
+                        "count": 6,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -6351,7 +6351,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:22.942Z",
+                "last_reported": "2026-12-16T19:37:36.709Z",
                 "name": [
                     {
                         "language": "en",
@@ -6375,9 +6375,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 13,
+                "num_docks_available": 11,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 6,
+                "num_vehicles_available": 8,
                 "num_vehicles_disabled": 0,
                 "post_code": "20016",
                 "rental_methods": [
@@ -6441,7 +6441,7 @@
                 "station_id": "61",
                 "vehicle_docks_available": [
                     {
-                        "count": 13,
+                        "count": 11,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -6468,7 +6468,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -6476,7 +6476,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 6,
+                        "count": 7,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -6517,7 +6517,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:42.865Z",
+                "last_reported": "2026-12-16T19:38:04.489Z",
                 "name": [
                     {
                         "language": "en",
@@ -6638,7 +6638,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:54.213Z",
+                "last_reported": "2026-12-16T19:38:16.523Z",
                 "name": [
                     {
                         "language": "en",
@@ -6662,9 +6662,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 11,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
+                "num_vehicles_available": 3,
                 "num_vehicles_disabled": 0,
                 "post_code": "20009",
                 "rental_methods": [
@@ -6699,7 +6699,7 @@
                 "station_id": "63",
                 "vehicle_docks_available": [
                     {
-                        "count": 11,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -6734,7 +6734,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 4,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -6759,7 +6759,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:53.521Z",
+                "last_reported": "2026-12-16T19:39:18.013Z",
                 "name": [
                     {
                         "language": "en",
@@ -6880,7 +6880,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:33.347Z",
+                "last_reported": "2026-12-16T19:38:55.494Z",
                 "name": [
                     {
                         "language": "en",
@@ -6906,8 +6906,8 @@
                 "num_bikes_overflow": 0,
                 "num_docks_available": 17,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 1,
-                "num_vehicles_disabled": 1,
+                "num_vehicles_available": 2,
+                "num_vehicles_disabled": 0,
                 "post_code": "20009",
                 "rental_methods": [
                     "key",
@@ -6976,7 +6976,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -7001,7 +7001,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:50.997Z",
+                "last_reported": "2026-12-16T19:39:10.255Z",
                 "name": [
                     {
                         "language": "en",
@@ -7027,8 +7027,8 @@
                 "num_bikes_overflow": 0,
                 "num_docks_available": 6,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 13,
-                "num_vehicles_disabled": 0,
+                "num_vehicles_available": 12,
+                "num_vehicles_disabled": 1,
                 "post_code": "20016",
                 "rental_methods": [
                     "key",
@@ -7134,7 +7134,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 5,
+                        "count": 4,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -7175,7 +7175,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:49.204Z",
+                "last_reported": "2026-12-16T19:39:15.434Z",
                 "name": [
                     {
                         "language": "en",
@@ -7199,9 +7199,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 17,
+                "num_docks_available": 16,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 2,
+                "num_vehicles_available": 3,
                 "num_vehicles_disabled": 0,
                 "post_code": "20017",
                 "rental_methods": [
@@ -7273,7 +7273,7 @@
                 "station_id": "67",
                 "vehicle_docks_available": [
                     {
-                        "count": 17,
+                        "count": 16,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -7308,7 +7308,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 2,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -7349,7 +7349,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:06.845Z",
+                "last_reported": "2026-12-16T19:37:28.944Z",
                 "name": [
                     {
                         "language": "en",
@@ -7373,9 +7373,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 14,
+                "num_docks_available": 15,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 1,
+                "num_vehicles_available": 0,
                 "num_vehicles_disabled": 0,
                 "post_code": "20008",
                 "rental_methods": [
@@ -7410,7 +7410,7 @@
                 "station_id": "68",
                 "vehicle_docks_available": [
                     {
-                        "count": 14,
+                        "count": 15,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -7445,7 +7445,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 1,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -7470,7 +7470,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:43.279Z",
+                "last_reported": "2026-12-16T19:38:02.616Z",
                 "name": [
                     {
                         "language": "en",
@@ -7591,7 +7591,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:37.758Z",
+                "last_reported": "2026-12-16T19:39:03.487Z",
                 "name": [
                     {
                         "language": "en",
@@ -7617,8 +7617,8 @@
                 "num_bikes_overflow": 0,
                 "num_docks_available": 14,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 9,
-                "num_vehicles_disabled": 0,
+                "num_vehicles_available": 7,
+                "num_vehicles_disabled": 2,
                 "post_code": "20007",
                 "rental_methods": [
                     "key",
@@ -7687,7 +7687,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 4,
+                        "count": 2,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -7712,7 +7712,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:29.438Z",
+                "last_reported": "2026-12-16T19:38:47.158Z",
                 "name": [
                     {
                         "language": "en",
@@ -7833,7 +7833,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:40.505Z",
+                "last_reported": "2026-12-16T19:38:58.21Z",
                 "name": [
                     {
                         "language": "en",
@@ -7857,9 +7857,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 15,
+                "num_docks_available": 13,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 0,
+                "num_vehicles_available": 2,
                 "num_vehicles_disabled": 0,
                 "post_code": "20018",
                 "rental_methods": [
@@ -7894,7 +7894,7 @@
                 "station_id": "71",
                 "vehicle_docks_available": [
                     {
-                        "count": 15,
+                        "count": 13,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -7929,7 +7929,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 0,
+                        "count": 2,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -7954,7 +7954,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:19.487Z",
+                "last_reported": "2026-12-16T19:38:41.306Z",
                 "name": [
                     {
                         "language": "en",
@@ -7978,9 +7978,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 11,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 8,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "post_code": "20012",
                 "rental_methods": [
@@ -8015,7 +8015,7 @@
                 "station_id": "72",
                 "vehicle_docks_available": [
                     {
-                        "count": 11,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -8050,7 +8050,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 8,
+                        "count": 7,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -8075,7 +8075,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:01.73Z",
+                "last_reported": "2026-12-16T19:38:24.459Z",
                 "name": [
                     {
                         "language": "en",
@@ -8196,7 +8196,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:41.591Z",
+                "last_reported": "2026-12-16T19:39:08.231Z",
                 "name": [
                     {
                         "language": "en",
@@ -8220,9 +8220,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 11,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 7,
+                "num_vehicles_available": 6,
                 "num_vehicles_disabled": 0,
                 "post_code": "20012",
                 "rental_methods": [
@@ -8257,7 +8257,7 @@
                 "station_id": "74",
                 "vehicle_docks_available": [
                     {
-                        "count": 11,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -8284,7 +8284,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 6,
+                        "count": 5,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -8317,7 +8317,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:26:13.819Z",
+                "last_reported": "2026-12-16T19:38:35.233Z",
                 "name": [
                     {
                         "language": "en",
@@ -8341,9 +8341,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 9,
+                "num_docks_available": 11,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 10,
+                "num_vehicles_available": 8,
                 "num_vehicles_disabled": 0,
                 "post_code": "20006",
                 "rental_methods": [
@@ -8378,7 +8378,7 @@
                 "station_id": "75",
                 "vehicle_docks_available": [
                     {
-                        "count": 9,
+                        "count": 11,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -8405,7 +8405,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 10,
+                        "count": 8,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -8438,7 +8438,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:15.73Z",
+                "last_reported": "2026-12-16T19:37:30.98Z",
                 "name": [
                     {
                         "language": "en",
@@ -8559,7 +8559,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:59.817Z",
+                "last_reported": "2026-12-16T19:38:11.25Z",
                 "name": [
                     {
                         "language": "en",
@@ -8680,7 +8680,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:40.436Z",
+                "last_reported": "2026-12-16T19:37:55.926Z",
                 "name": [
                     {
                         "language": "en",
@@ -8704,9 +8704,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 12,
+                "num_docks_available": 14,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 3,
+                "num_vehicles_available": 1,
                 "num_vehicles_disabled": 0,
                 "post_code": "20009",
                 "rental_methods": [
@@ -8741,7 +8741,7 @@
                 "station_id": "78",
                 "vehicle_docks_available": [
                     {
-                        "count": 12,
+                        "count": 14,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -8776,7 +8776,7 @@
                         "vehicle_type_id": "BOOST"
                     },
                     {
-                        "count": 2,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -8801,7 +8801,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:25:03.417Z",
+                "last_reported": "2026-12-16T19:37:21.603Z",
                 "name": [
                     {
                         "language": "en",
@@ -8825,9 +8825,9 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 14,
+                "num_docks_available": 13,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 5,
+                "num_vehicles_available": 6,
                 "num_vehicles_disabled": 0,
                 "post_code": "20006",
                 "rental_methods": [
@@ -8862,7 +8862,7 @@
                 "station_id": "8",
                 "vehicle_docks_available": [
                     {
-                        "count": 14,
+                        "count": 13,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -8889,7 +8889,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 4,
+                        "count": 5,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -8922,7 +8922,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-16T19:24:48.649Z",
+                "last_reported": "2026-12-16T19:39:05.989Z",
                 "name": [
                     {
                         "language": "en",
@@ -8946,10 +8946,10 @@
                     }
                 ],
                 "num_bikes_overflow": 0,
-                "num_docks_available": 9,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 9,
-                "num_vehicles_disabled": 6,
+                "num_vehicles_available": 10,
+                "num_vehicles_disabled": 7,
                 "post_code": "20006",
                 "rental_methods": [
                     "key",
@@ -8983,7 +8983,7 @@
                 "station_id": "9",
                 "vehicle_docks_available": [
                     {
-                        "count": 9,
+                        "count": 7,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -9010,7 +9010,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 4,
+                        "count": 5,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -9029,12 +9029,12 @@
     ],
     "gbfs": {
         "station_information": {
-            "last_updated": "2026-12-16T19:26:56Z",
-            "ttl": 22,
+            "last_updated": "2026-12-16T19:39:36Z",
+            "ttl": 12,
             "version": "3.0"
         },
         "station_status": {
-            "last_updated": "2026-12-16T19:26:56Z",
+            "last_updated": "2026-12-16T19:39:36Z",
             "ttl": 12,
             "version": "3.0"
         }
