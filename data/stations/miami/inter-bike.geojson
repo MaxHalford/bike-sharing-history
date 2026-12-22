@@ -17,7 +17,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-22T15:25:10.476Z",
+                "last_reported": "2026-12-22T15:37:36.955Z",
                 "name": [
                     {
                         "language": "en",
@@ -123,7 +123,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-22T15:25:38.517Z",
+                "last_reported": "2026-12-22T15:38:19.695Z",
                 "name": [
                     {
                         "language": "en",
@@ -229,7 +229,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-22T15:25:27.795Z",
+                "last_reported": "2026-12-22T15:38:09.522Z",
                 "name": [
                     {
                         "language": "en",
@@ -335,7 +335,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-22T15:26:45.573Z",
+                "last_reported": "2026-12-22T15:37:21.11Z",
                 "name": [
                     {
                         "language": "en",
@@ -354,9 +354,9 @@
                         "text": "Hammock Playground"
                     }
                 ],
-                "num_docks_available": 9,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 6,
+                "num_vehicles_available": 8,
                 "num_vehicles_disabled": 0,
                 "rental_methods": [
                     "key",
@@ -386,7 +386,112 @@
                 "station_id": "2",
                 "vehicle_docks_available": [
                     {
-                        "count": 9,
+                        "count": 7,
+                        "vehicle_type_ids": [
+                            "ICONIC",
+                            "FIT"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 15,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 8,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "ICONIC"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
+                    -80.21179,
+                    25.74975
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "capacity": 15,
+                "external_id": "174d3546-beb3-11f0-b73d-0afff8bc0d53",
+                "is_charging_station": false,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2026-12-22T15:37:36.701Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "Vizcaya"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "Vizcaya"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "Vizcaya"
+                    },
+                    {
+                        "language": "es",
+                        "text": "Vizcaya"
+                    }
+                ],
+                "num_docks_available": 8,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 6,
+                "num_vehicles_disabled": 1,
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": " lyft_3"
+                    },
+                    {
+                        "language": "fr",
+                        "text": " lyft_3"
+                    },
+                    {
+                        "language": "nl",
+                        "text": " lyft_3"
+                    },
+                    {
+                        "language": "es",
+                        "text": " lyft_3"
+                    }
+                ],
+                "station_id": "3",
+                "vehicle_docks_available": [
+                    {
+                        "count": 8,
                         "vehicle_type_ids": [
                             "ICONIC",
                             "FIT"
@@ -427,111 +532,6 @@
         {
             "geometry": {
                 "coordinates": [
-                    -80.21179,
-                    25.74975
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "capacity": 15,
-                "external_id": "174d3546-beb3-11f0-b73d-0afff8bc0d53",
-                "is_charging_station": false,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2026-12-22T15:27:01.821Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "Vizcaya"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "Vizcaya"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "Vizcaya"
-                    },
-                    {
-                        "language": "es",
-                        "text": "Vizcaya"
-                    }
-                ],
-                "num_docks_available": 10,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
-                "num_vehicles_disabled": 1,
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": " lyft_3"
-                    },
-                    {
-                        "language": "fr",
-                        "text": " lyft_3"
-                    },
-                    {
-                        "language": "nl",
-                        "text": " lyft_3"
-                    },
-                    {
-                        "language": "es",
-                        "text": " lyft_3"
-                    }
-                ],
-                "station_id": "3",
-                "vehicle_docks_available": [
-                    {
-                        "count": 10,
-                        "vehicle_type_ids": [
-                            "ICONIC",
-                            "FIT"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 15,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 4,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "ICONIC"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
                     -80.23522273,
                     25.7411262
                 ],
@@ -546,7 +546,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-22T15:25:21.829Z",
+                "last_reported": "2026-12-22T15:38:03.855Z",
                 "name": [
                     {
                         "language": "en",
@@ -652,7 +652,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2026-12-22T15:26:21.815Z",
+                "last_reported": "2026-12-22T15:39:04.53Z",
                 "name": [
                     {
                         "language": "en",
@@ -744,13 +744,13 @@
     ],
     "gbfs": {
         "station_information": {
-            "last_updated": "2026-12-22T15:27:21Z",
-            "ttl": 16,
+            "last_updated": "2026-12-22T15:39:30Z",
+            "ttl": 7,
             "version": "3.0"
         },
         "station_status": {
-            "last_updated": "2026-12-22T15:27:21Z",
-            "ttl": 16,
+            "last_updated": "2026-12-22T15:39:30Z",
+            "ttl": 7,
             "version": "3.0"
         }
     },
