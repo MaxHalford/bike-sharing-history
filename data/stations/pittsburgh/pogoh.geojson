@@ -17,7 +17,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:50.321Z",
+                "last_reported": "2027-01-02T20:50:23.688Z",
                 "name": [
                     {
                         "language": "en",
@@ -134,7 +134,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:42.556Z",
+                "last_reported": "2027-01-02T20:50:25.999Z",
                 "name": [
                     {
                         "language": "en",
@@ -251,7 +251,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:33.044Z",
+                "last_reported": "2027-01-02T20:49:07.02Z",
                 "name": [
                     {
                         "language": "en",
@@ -368,7 +368,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:28.444Z",
+                "last_reported": "2027-01-02T20:49:03.465Z",
                 "name": [
                     {
                         "language": "en",
@@ -485,7 +485,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:29.229Z",
+                "last_reported": "2027-01-02T20:50:04.158Z",
                 "name": [
                     {
                         "language": "en",
@@ -602,7 +602,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:30.292Z",
+                "last_reported": "2027-01-02T20:49:05.369Z",
                 "name": [
                     {
                         "language": "en",
@@ -621,9 +621,9 @@
                         "text": "Tioga St & N Homewood Ave"
                     }
                 ],
-                "num_docks_available": 7,
+                "num_docks_available": 8,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 8,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "post_code": "1212",
                 "rental_methods": [
@@ -654,7 +654,7 @@
                 "station_id": "14",
                 "vehicle_docks_available": [
                     {
-                        "count": 7,
+                        "count": 8,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -666,6 +666,123 @@
                 "vehicle_docks_capacity": [
                     {
                         "count": 15,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 2,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "ICONIC"
+                    },
+                    {
+                        "count": 5,
+                        "vehicle_type_id": "EFIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "CHLOE"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
+                    -79.932291,
+                    40.451789
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "address": "Ivy St & Walnut St",
+                "capacity": 19,
+                "external_id": "ff66116b-df87-11ef-9b36-022bb08559cf",
+                "is_charging_station": false,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2027-01-02T20:49:41.408Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "Ivy St & Walnut St"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "Ivy St & Walnut St"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "Ivy St & Walnut St"
+                    },
+                    {
+                        "language": "es",
+                        "text": "Ivy St & Walnut St"
+                    }
+                ],
+                "num_docks_available": 11,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 8,
+                "num_vehicles_disabled": 0,
+                "post_code": "121212",
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": ""
+                    },
+                    {
+                        "language": "fr",
+                        "text": ""
+                    },
+                    {
+                        "language": "nl",
+                        "text": ""
+                    },
+                    {
+                        "language": "es",
+                        "text": ""
+                    }
+                ],
+                "station_id": "15",
+                "vehicle_docks_available": [
+                    {
+                        "count": 11,
+                        "vehicle_type_ids": [
+                            "FIT",
+                            "EFIT",
+                            "ICONIC",
+                            "CHLOE"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 19,
                         "vehicle_type_ids": [
                             "ASTRO",
                             "BOOST",
@@ -705,123 +822,6 @@
         {
             "geometry": {
                 "coordinates": [
-                    -79.932291,
-                    40.451789
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "address": "Ivy St & Walnut St",
-                "capacity": 19,
-                "external_id": "ff66116b-df87-11ef-9b36-022bb08559cf",
-                "is_charging_station": false,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:00.25Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "Ivy St & Walnut St"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "Ivy St & Walnut St"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "Ivy St & Walnut St"
-                    },
-                    {
-                        "language": "es",
-                        "text": "Ivy St & Walnut St"
-                    }
-                ],
-                "num_docks_available": 10,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 9,
-                "num_vehicles_disabled": 0,
-                "post_code": "121212",
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": ""
-                    },
-                    {
-                        "language": "fr",
-                        "text": ""
-                    },
-                    {
-                        "language": "nl",
-                        "text": ""
-                    },
-                    {
-                        "language": "es",
-                        "text": ""
-                    }
-                ],
-                "station_id": "15",
-                "vehicle_docks_available": [
-                    {
-                        "count": 10,
-                        "vehicle_type_ids": [
-                            "FIT",
-                            "EFIT",
-                            "ICONIC",
-                            "CHLOE"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 19,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 2,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "ICONIC"
-                    },
-                    {
-                        "count": 7,
-                        "vehicle_type_id": "EFIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "CHLOE"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
                     -79.91532,
                     40.455876
                 ],
@@ -836,7 +836,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:37.047Z",
+                "last_reported": "2027-01-02T20:50:18.473Z",
                 "name": [
                     {
                         "language": "en",
@@ -953,7 +953,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:16.968Z",
+                "last_reported": "2027-01-02T20:48:51.34Z",
                 "name": [
                     {
                         "language": "en",
@@ -1070,7 +1070,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:52.939Z",
+                "last_reported": "2027-01-02T20:49:33.935Z",
                 "name": [
                     {
                         "language": "en",
@@ -1089,9 +1089,9 @@
                         "text": "21st St & Penn Ave"
                     }
                 ],
-                "num_docks_available": 0,
+                "num_docks_available": 1,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 19,
+                "num_vehicles_available": 18,
                 "num_vehicles_disabled": 0,
                 "post_code": "121212",
                 "rental_methods": [
@@ -1122,7 +1122,7 @@
                 "station_id": "18",
                 "vehicle_docks_available": [
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -1158,7 +1158,7 @@
                         "vehicle_type_id": "ICONIC"
                     },
                     {
-                        "count": 9,
+                        "count": 8,
                         "vehicle_type_id": "EFIT"
                     },
                     {
@@ -1187,7 +1187,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:16.573Z",
+                "last_reported": "2027-01-02T20:49:56.747Z",
                 "name": [
                     {
                         "language": "en",
@@ -1304,7 +1304,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:22.17Z",
+                "last_reported": "2027-01-02T20:48:56.808Z",
                 "name": [
                     {
                         "language": "en",
@@ -1421,7 +1421,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:30.536Z",
+                "last_reported": "2027-01-02T20:49:05.867Z",
                 "name": [
                     {
                         "language": "en",
@@ -1538,7 +1538,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:48.084Z",
+                "last_reported": "2027-01-02T20:49:22.813Z",
                 "name": [
                     {
                         "language": "en",
@@ -1655,7 +1655,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:36.365Z",
+                "last_reported": "2027-01-02T20:50:09.727Z",
                 "name": [
                     {
                         "language": "en",
@@ -1772,7 +1772,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:47.17Z",
+                "last_reported": "2027-01-02T20:49:22.859Z",
                 "name": [
                     {
                         "language": "en",
@@ -1889,7 +1889,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:56.104Z",
+                "last_reported": "2027-01-02T20:49:47.184Z",
                 "name": [
                     {
                         "language": "en",
@@ -2006,7 +2006,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:36.665Z",
+                "last_reported": "2027-01-02T20:49:10.66Z",
                 "name": [
                     {
                         "language": "en",
@@ -2123,7 +2123,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:57.106Z",
+                "last_reported": "2027-01-02T20:50:29.924Z",
                 "name": [
                     {
                         "language": "en",
@@ -2240,7 +2240,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:44.174Z",
+                "last_reported": "2027-01-02T20:49:18.613Z",
                 "name": [
                     {
                         "language": "en",
@@ -2357,7 +2357,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:11.234Z",
+                "last_reported": "2027-01-02T20:50:44.924Z",
                 "name": [
                     {
                         "language": "en",
@@ -2474,7 +2474,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:34.683Z",
+                "last_reported": "2027-01-02T20:50:07.927Z",
                 "name": [
                     {
                         "language": "en",
@@ -2591,7 +2591,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:08.117Z",
+                "last_reported": "2027-01-02T20:48:43.384Z",
                 "name": [
                     {
                         "language": "en",
@@ -2708,7 +2708,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:27.82Z",
+                "last_reported": "2027-01-02T20:50:02.218Z",
                 "name": [
                     {
                         "language": "en",
@@ -2825,7 +2825,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:21.842Z",
+                "last_reported": "2027-01-02T20:49:54.519Z",
                 "name": [
                     {
                         "language": "en",
@@ -2942,7 +2942,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:27.481Z",
+                "last_reported": "2027-01-02T20:48:55.605Z",
                 "name": [
                     {
                         "language": "en",
@@ -3059,7 +3059,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:16.517Z",
+                "last_reported": "2027-01-02T20:49:50.181Z",
                 "name": [
                     {
                         "language": "en",
@@ -3176,7 +3176,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:28.013Z",
+                "last_reported": "2027-01-02T20:48:55.489Z",
                 "name": [
                     {
                         "language": "en",
@@ -3293,7 +3293,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:51.3Z",
+                "last_reported": "2027-01-02T20:50:25.221Z",
                 "name": [
                     {
                         "language": "en",
@@ -3410,7 +3410,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:05.027Z",
+                "last_reported": "2027-01-02T20:50:38.694Z",
                 "name": [
                     {
                         "language": "en",
@@ -3527,7 +3527,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:00.324Z",
+                "last_reported": "2027-01-02T20:49:34.6Z",
                 "name": [
                     {
                         "language": "en",
@@ -3644,7 +3644,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:04.167Z",
+                "last_reported": "2027-01-02T20:50:38.764Z",
                 "name": [
                     {
                         "language": "en",
@@ -3762,7 +3762,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:38.551Z",
+                "last_reported": "2027-01-02T20:49:19.571Z",
                 "name": [
                     {
                         "language": "en",
@@ -3879,7 +3879,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:50.753Z",
+                "last_reported": "2027-01-02T20:50:32.266Z",
                 "name": [
                     {
                         "language": "en",
@@ -3900,8 +3900,8 @@
                 ],
                 "num_docks_available": 4,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 11,
-                "num_vehicles_disabled": 0,
+                "num_vehicles_available": 10,
+                "num_vehicles_disabled": 1,
                 "post_code": "121212",
                 "rental_methods": [
                     "key",
@@ -3967,7 +3967,7 @@
                         "vehicle_type_id": "ICONIC"
                     },
                     {
-                        "count": 9,
+                        "count": 8,
                         "vehicle_type_id": "EFIT"
                     },
                     {
@@ -3996,7 +3996,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:10.253Z",
+                "last_reported": "2027-01-02T20:49:54.423Z",
                 "name": [
                     {
                         "language": "en",
@@ -4113,7 +4113,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:48.174Z",
+                "last_reported": "2027-01-02T20:50:30.47Z",
                 "name": [
                     {
                         "language": "en",
@@ -4230,7 +4230,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:16.267Z",
+                "last_reported": "2027-01-02T20:48:51.908Z",
                 "name": [
                     {
                         "language": "en",
@@ -4249,9 +4249,9 @@
                         "text": "Frew St & Schenley Dr"
                     }
                 ],
-                "num_docks_available": 11,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 8,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "post_code": "121212",
                 "rental_methods": [
@@ -4282,7 +4282,7 @@
                 "station_id": "42",
                 "vehicle_docks_available": [
                     {
-                        "count": 11,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -4318,7 +4318,7 @@
                         "vehicle_type_id": "ICONIC"
                     },
                     {
-                        "count": 5,
+                        "count": 4,
                         "vehicle_type_id": "EFIT"
                     },
                     {
@@ -4347,7 +4347,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:44.627Z",
+                "last_reported": "2027-01-02T20:50:28.234Z",
                 "name": [
                     {
                         "language": "en",
@@ -4464,7 +4464,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:51.409Z",
+                "last_reported": "2027-01-02T20:49:15.863Z",
                 "name": [
                     {
                         "language": "en",
@@ -4581,7 +4581,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:56.602Z",
+                "last_reported": "2027-01-02T20:50:37.589Z",
                 "name": [
                     {
                         "language": "en",
@@ -4698,7 +4698,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:36.906Z",
+                "last_reported": "2027-01-02T20:50:15.742Z",
                 "name": [
                     {
                         "language": "en",
@@ -4717,9 +4717,9 @@
                         "text": "Liberty Ave & Baum Blvd"
                     }
                 ],
-                "num_docks_available": 11,
+                "num_docks_available": 10,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
+                "num_vehicles_available": 5,
                 "num_vehicles_disabled": 0,
                 "post_code": "15224",
                 "rental_methods": [
@@ -4750,7 +4750,7 @@
                 "station_id": "46",
                 "vehicle_docks_available": [
                     {
-                        "count": 11,
+                        "count": 10,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -4786,7 +4786,7 @@
                         "vehicle_type_id": "ICONIC"
                     },
                     {
-                        "count": 2,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     },
                     {
@@ -4815,7 +4815,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:33.718Z",
+                "last_reported": "2027-01-02T20:49:15.439Z",
                 "name": [
                     {
                         "language": "en",
@@ -4932,7 +4932,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:27.515Z",
+                "last_reported": "2027-01-02T20:50:09.131Z",
                 "name": [
                     {
                         "language": "en",
@@ -5049,7 +5049,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:08.739Z",
+                "last_reported": "2027-01-02T20:48:44.155Z",
                 "name": [
                     {
                         "language": "en",
@@ -5166,7 +5166,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:59.754Z",
+                "last_reported": "2027-01-02T20:50:41.967Z",
                 "name": [
                     {
                         "language": "en",
@@ -5283,7 +5283,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:17.695Z",
+                "last_reported": "2027-01-02T20:48:52.414Z",
                 "name": [
                     {
                         "language": "en",
@@ -5400,7 +5400,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:15.147Z",
+                "last_reported": "2027-01-02T20:48:50.22Z",
                 "name": [
                     {
                         "language": "en",
@@ -5517,7 +5517,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:37.266Z",
+                "last_reported": "2027-01-02T20:49:18.685Z",
                 "name": [
                     {
                         "language": "en",
@@ -5634,7 +5634,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:32.095Z",
+                "last_reported": "2027-01-02T20:49:12.761Z",
                 "name": [
                     {
                         "language": "en",
@@ -5751,7 +5751,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:21.384Z",
+                "last_reported": "2027-01-02T20:50:02.212Z",
                 "name": [
                     {
                         "language": "en",
@@ -5770,9 +5770,9 @@
                         "text": "W Ohio St & Brighton Rd"
                     }
                 ],
-                "num_docks_available": 11,
+                "num_docks_available": 12,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 8,
+                "num_vehicles_available": 7,
                 "num_vehicles_disabled": 0,
                 "post_code": "121212",
                 "rental_methods": [
@@ -5803,7 +5803,7 @@
                 "station_id": "54",
                 "vehicle_docks_available": [
                     {
-                        "count": 11,
+                        "count": 12,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -5839,7 +5839,7 @@
                         "vehicle_type_id": "ICONIC"
                     },
                     {
-                        "count": 4,
+                        "count": 3,
                         "vehicle_type_id": "EFIT"
                     },
                     {
@@ -5868,7 +5868,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:26.99Z",
+                "last_reported": "2027-01-02T20:49:02.962Z",
                 "name": [
                     {
                         "language": "en",
@@ -5985,7 +5985,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:24.871Z",
+                "last_reported": "2027-01-02T20:50:11.75Z",
                 "name": [
                     {
                         "language": "en",
@@ -6102,7 +6102,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:58.899Z",
+                "last_reported": "2027-01-02T20:49:40.237Z",
                 "name": [
                     {
                         "language": "en",
@@ -6219,7 +6219,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:23.483Z",
+                "last_reported": "2027-01-02T20:48:58.222Z",
                 "name": [
                     {
                         "language": "en",
@@ -6335,7 +6335,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:18.08Z",
+                "last_reported": "2027-01-02T20:49:59.045Z",
                 "name": [
                     {
                         "language": "en",
@@ -6452,7 +6452,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:13.323Z",
+                "last_reported": "2027-01-02T20:48:48.811Z",
                 "name": [
                     {
                         "language": "en",
@@ -6569,7 +6569,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:38:05.93Z",
+                "last_reported": "2027-01-02T20:50:47.431Z",
                 "name": [
                     {
                         "language": "en",
@@ -6686,7 +6686,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:42.589Z",
+                "last_reported": "2027-01-02T20:49:15.687Z",
                 "name": [
                     {
                         "language": "en",
@@ -6803,7 +6803,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:36:33.553Z",
+                "last_reported": "2027-01-02T20:49:15.187Z",
                 "name": [
                     {
                         "language": "en",
@@ -6822,9 +6822,9 @@
                         "text": "Glasshouse"
                     }
                 ],
-                "num_docks_available": 10,
+                "num_docks_available": 11,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 4,
+                "num_vehicles_available": 3,
                 "num_vehicles_disabled": 1,
                 "post_code": "121212",
                 "rental_methods": [
@@ -6855,7 +6855,7 @@
                 "station_id": "8",
                 "vehicle_docks_available": [
                     {
-                        "count": 10,
+                        "count": 11,
                         "vehicle_type_ids": [
                             "FIT",
                             "EFIT",
@@ -6891,7 +6891,7 @@
                         "vehicle_type_id": "ICONIC"
                     },
                     {
-                        "count": 2,
+                        "count": 1,
                         "vehicle_type_id": "EFIT"
                     },
                     {
@@ -6920,7 +6920,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T20:37:10.544Z",
+                "last_reported": "2027-01-02T20:49:51.538Z",
                 "name": [
                     {
                         "language": "en",
@@ -7023,13 +7023,13 @@
     ],
     "gbfs": {
         "station_information": {
-            "last_updated": "2027-01-02T20:38:51Z",
-            "ttl": 17,
+            "last_updated": "2027-01-02T20:51:12Z",
+            "ttl": 6,
             "version": "3.0"
         },
         "station_status": {
-            "last_updated": "2027-01-02T20:38:52Z",
-            "ttl": 16,
+            "last_updated": "2027-01-02T20:51:12Z",
+            "ttl": 6,
             "version": "3.0"
         }
     },
