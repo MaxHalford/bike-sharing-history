@@ -17,7 +17,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:22.948Z",
+                "last_reported": "2027-01-02T19:37:44.17Z",
                 "name": [
                     {
                         "language": "en",
@@ -36,9 +36,9 @@
                         "text": "16 - Setor Hoteleiro Sul"
                     }
                 ],
-                "num_docks_available": 4,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 7,
+                "num_vehicles_available": 4,
                 "num_vehicles_disabled": 0,
                 "post_code": "0000",
                 "rental_methods": [
@@ -69,7 +69,7 @@
                 "station_id": "16",
                 "vehicle_docks_available": [
                     {
-                        "count": 4,
+                        "count": 7,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -81,6 +81,125 @@
                 "vehicle_docks_capacity": [
                     {
                         "count": 11,
+                        "vehicle_type_ids": [
+                            "ASTRO",
+                            "BATTLE",
+                            "BOOST",
+                            "CHLOE",
+                            "COSMO",
+                            "EFIT",
+                            "FIT",
+                            "ICONIC",
+                            "METRO_BASE",
+                            "METRO_CONNECTED",
+                            "PEDALLA",
+                            "TRAILER"
+                        ]
+                    }
+                ],
+                "vehicle_types_available": [
+                    {
+                        "count": 4,
+                        "vehicle_type_id": "FIT"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "PEDALLA"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "BATTLE"
+                    },
+                    {
+                        "count": 0,
+                        "vehicle_type_id": "EFIT"
+                    }
+                ],
+                "vehicle_types_capacity": []
+            },
+            "type": "Feature"
+        },
+        {
+            "geometry": {
+                "coordinates": [
+                    -47.8976,
+                    -15.791162599999998
+                ],
+                "type": "Point"
+            },
+            "properties": {
+                "address": "Eixo Monumental, Via S1 lado oeste, pr\u00f3ximo ao Complexo Cultural Funarte, no canteiro entre as vias S1 e S2, pr\u00f3ximo ao sem\u00e1foro, alinhado \u00e0 cal\u00e7ada, antes do ponto de \u00f4nibus.",
+                "capacity": 15,
+                "external_id": "733fe582-d9ff-11ef-bc79-06b542801869",
+                "is_charging_station": false,
+                "is_installed": true,
+                "is_renting": true,
+                "is_returning": true,
+                "is_virtual_station": false,
+                "last_reported": "2027-01-02T19:38:13.658Z",
+                "name": [
+                    {
+                        "language": "en",
+                        "text": "17 - Funarte"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "17 - Funarte"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "17 - Funarte"
+                    },
+                    {
+                        "language": "es",
+                        "text": "17 - Funarte"
+                    }
+                ],
+                "num_docks_available": 8,
+                "num_docks_disabled": 0,
+                "num_vehicles_available": 7,
+                "num_vehicles_disabled": 0,
+                "post_code": "0000",
+                "rental_methods": [
+                    "key",
+                    "transitcard",
+                    "creditcard",
+                    "phone"
+                ],
+                "rental_uris": {},
+                "short_name": [
+                    {
+                        "language": "en",
+                        "text": "017"
+                    },
+                    {
+                        "language": "fr",
+                        "text": "017"
+                    },
+                    {
+                        "language": "nl",
+                        "text": "017"
+                    },
+                    {
+                        "language": "es",
+                        "text": "017"
+                    }
+                ],
+                "station_id": "17",
+                "vehicle_docks_available": [
+                    {
+                        "count": 8,
+                        "vehicle_type_ids": [
+                            "FIT",
+                            "PEDALLA",
+                            "BATTLE",
+                            "EFIT"
+                        ]
+                    }
+                ],
+                "vehicle_docks_capacity": [
+                    {
+                        "count": 15,
                         "vehicle_type_ids": [
                             "ASTRO",
                             "BATTLE",
@@ -122,125 +241,6 @@
         {
             "geometry": {
                 "coordinates": [
-                    -47.8976,
-                    -15.791162599999998
-                ],
-                "type": "Point"
-            },
-            "properties": {
-                "address": "Eixo Monumental, Via S1 lado oeste, pr\u00f3ximo ao Complexo Cultural Funarte, no canteiro entre as vias S1 e S2, pr\u00f3ximo ao sem\u00e1foro, alinhado \u00e0 cal\u00e7ada, antes do ponto de \u00f4nibus.",
-                "capacity": 15,
-                "external_id": "733fe582-d9ff-11ef-bc79-06b542801869",
-                "is_charging_station": false,
-                "is_installed": true,
-                "is_renting": true,
-                "is_returning": true,
-                "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:54.627Z",
-                "name": [
-                    {
-                        "language": "en",
-                        "text": "17 - Funarte"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "17 - Funarte"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "17 - Funarte"
-                    },
-                    {
-                        "language": "es",
-                        "text": "17 - Funarte"
-                    }
-                ],
-                "num_docks_available": 5,
-                "num_docks_disabled": 0,
-                "num_vehicles_available": 10,
-                "num_vehicles_disabled": 0,
-                "post_code": "0000",
-                "rental_methods": [
-                    "key",
-                    "transitcard",
-                    "creditcard",
-                    "phone"
-                ],
-                "rental_uris": {},
-                "short_name": [
-                    {
-                        "language": "en",
-                        "text": "017"
-                    },
-                    {
-                        "language": "fr",
-                        "text": "017"
-                    },
-                    {
-                        "language": "nl",
-                        "text": "017"
-                    },
-                    {
-                        "language": "es",
-                        "text": "017"
-                    }
-                ],
-                "station_id": "17",
-                "vehicle_docks_available": [
-                    {
-                        "count": 5,
-                        "vehicle_type_ids": [
-                            "FIT",
-                            "PEDALLA",
-                            "BATTLE",
-                            "EFIT"
-                        ]
-                    }
-                ],
-                "vehicle_docks_capacity": [
-                    {
-                        "count": 15,
-                        "vehicle_type_ids": [
-                            "ASTRO",
-                            "BATTLE",
-                            "BOOST",
-                            "CHLOE",
-                            "COSMO",
-                            "EFIT",
-                            "FIT",
-                            "ICONIC",
-                            "METRO_BASE",
-                            "METRO_CONNECTED",
-                            "PEDALLA",
-                            "TRAILER"
-                        ]
-                    }
-                ],
-                "vehicle_types_available": [
-                    {
-                        "count": 10,
-                        "vehicle_type_id": "FIT"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "PEDALLA"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "BATTLE"
-                    },
-                    {
-                        "count": 0,
-                        "vehicle_type_id": "EFIT"
-                    }
-                ],
-                "vehicle_types_capacity": []
-            },
-            "type": "Feature"
-        },
-        {
-            "geometry": {
-                "coordinates": [
                     -47.89508,
                     -15.79498
                 ],
@@ -255,7 +255,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:29.462Z",
+                "last_reported": "2027-01-02T19:38:48.907Z",
                 "name": [
                     {
                         "language": "en",
@@ -274,9 +274,9 @@
                         "text": "18 - Parque da Cidade SRTVS"
                     }
                 ],
-                "num_docks_available": 16,
+                "num_docks_available": 18,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 11,
+                "num_vehicles_available": 9,
                 "num_vehicles_disabled": 0,
                 "post_code": "0000",
                 "rental_methods": [
@@ -307,7 +307,7 @@
                 "station_id": "18",
                 "vehicle_docks_available": [
                     {
-                        "count": 16,
+                        "count": 18,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -337,7 +337,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 10,
+                        "count": 8,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -374,7 +374,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:05.831Z",
+                "last_reported": "2027-01-02T19:37:16.665Z",
                 "name": [
                     {
                         "language": "en",
@@ -493,7 +493,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:04.406Z",
+                "last_reported": "2027-01-02T19:38:15.255Z",
                 "name": [
                     {
                         "language": "en",
@@ -512,9 +512,9 @@
                         "text": "20 - Shopping P\u00e1tio Brasil"
                     }
                 ],
-                "num_docks_available": 8,
+                "num_docks_available": 6,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 3,
+                "num_vehicles_available": 5,
                 "num_vehicles_disabled": 0,
                 "post_code": "0000",
                 "rental_methods": [
@@ -545,7 +545,7 @@
                 "station_id": "20",
                 "vehicle_docks_available": [
                     {
-                        "count": 8,
+                        "count": 6,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -575,7 +575,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 2,
+                        "count": 4,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -612,7 +612,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:34.975Z",
+                "last_reported": "2027-01-02T19:38:54.54Z",
                 "name": [
                     {
                         "language": "en",
@@ -731,7 +731,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:07.372Z",
+                "last_reported": "2027-01-02T19:38:26.15Z",
                 "name": [
                     {
                         "language": "en",
@@ -850,7 +850,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:23.299Z",
+                "last_reported": "2027-01-02T19:38:38.798Z",
                 "name": [
                     {
                         "language": "en",
@@ -969,7 +969,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:45.256Z",
+                "last_reported": "2027-01-02T19:37:57.243Z",
                 "name": [
                     {
                         "language": "en",
@@ -1207,7 +1207,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:16.47Z",
+                "last_reported": "2027-01-02T19:37:35.871Z",
                 "name": [
                     {
                         "language": "en",
@@ -1326,7 +1326,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:58.311Z",
+                "last_reported": "2027-01-02T19:38:07.452Z",
                 "name": [
                     {
                         "language": "en",
@@ -1445,7 +1445,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:51.844Z",
+                "last_reported": "2027-01-02T19:38:04.06Z",
                 "name": [
                     {
                         "language": "en",
@@ -1564,7 +1564,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:52.807Z",
+                "last_reported": "2027-01-02T19:37:06.653Z",
                 "name": [
                     {
                         "language": "en",
@@ -1683,7 +1683,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:30.306Z",
+                "last_reported": "2027-01-02T19:38:49.618Z",
                 "name": [
                     {
                         "language": "en",
@@ -1802,7 +1802,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:49.604Z",
+                "last_reported": "2027-01-02T19:37:07.881Z",
                 "name": [
                     {
                         "language": "en",
@@ -1821,8 +1821,8 @@
                         "text": "31 - CLS 405 L2 Sul"
                     }
                 ],
-                "num_docks_available": 9,
-                "num_docks_disabled": 0,
+                "num_docks_available": 2,
+                "num_docks_disabled": 7,
                 "num_vehicles_available": 1,
                 "num_vehicles_disabled": 0,
                 "post_code": "0000",
@@ -1854,7 +1854,7 @@
                 "station_id": "31",
                 "vehicle_docks_available": [
                     {
-                        "count": 9,
+                        "count": 2,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -1921,7 +1921,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:12.094Z",
+                "last_reported": "2027-01-02T19:38:30.282Z",
                 "name": [
                     {
                         "language": "en",
@@ -2040,7 +2040,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:07.732Z",
+                "last_reported": "2027-01-02T19:38:28.631Z",
                 "name": [
                     {
                         "language": "en",
@@ -2059,9 +2059,9 @@
                         "text": "33 - CLS 407 L2 Sul"
                     }
                 ],
-                "num_docks_available": 6,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 5,
+                "num_vehicles_available": 4,
                 "num_vehicles_disabled": 0,
                 "post_code": "0000",
                 "rental_methods": [
@@ -2092,7 +2092,7 @@
                 "station_id": "33",
                 "vehicle_docks_available": [
                     {
-                        "count": 6,
+                        "count": 7,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -2122,7 +2122,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 4,
+                        "count": 3,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -2159,7 +2159,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:38.738Z",
+                "last_reported": "2027-01-02T19:37:50.081Z",
                 "name": [
                     {
                         "language": "en",
@@ -2278,7 +2278,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:32.524Z",
+                "last_reported": "2027-01-02T19:37:51.816Z",
                 "name": [
                     {
                         "language": "en",
@@ -2397,7 +2397,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:09.883Z",
+                "last_reported": "2027-01-02T19:37:29.92Z",
                 "name": [
                     {
                         "language": "en",
@@ -2516,7 +2516,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:36.932Z",
+                "last_reported": "2027-01-02T19:38:47.605Z",
                 "name": [
                     {
                         "language": "en",
@@ -2635,7 +2635,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:44.764Z",
+                "last_reported": "2027-01-02T19:37:00.395Z",
                 "name": [
                     {
                         "language": "en",
@@ -2754,7 +2754,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:27.517Z",
+                "last_reported": "2027-01-02T19:37:39.127Z",
                 "name": [
                     {
                         "language": "en",
@@ -2873,7 +2873,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:38.919Z",
+                "last_reported": "2027-01-02T19:37:50.024Z",
                 "name": [
                     {
                         "language": "en",
@@ -2992,7 +2992,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:13.238Z",
+                "last_reported": "2027-01-02T19:38:32.048Z",
                 "name": [
                     {
                         "language": "en",
@@ -3111,7 +3111,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:13.088Z",
+                "last_reported": "2027-01-02T19:37:32.234Z",
                 "name": [
                     {
                         "language": "en",
@@ -3130,9 +3130,9 @@
                         "text": "41 - SQN 402 L2 Norte"
                     }
                 ],
-                "num_docks_available": 8,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 3,
+                "num_vehicles_available": 4,
                 "num_vehicles_disabled": 0,
                 "post_code": "0000",
                 "rental_methods": [
@@ -3163,7 +3163,7 @@
                 "station_id": "41",
                 "vehicle_docks_available": [
                     {
-                        "count": 8,
+                        "count": 7,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -3193,7 +3193,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 2,
+                        "count": 3,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -3230,7 +3230,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:10.329Z",
+                "last_reported": "2027-01-02T19:37:29.242Z",
                 "name": [
                     {
                         "language": "en",
@@ -3468,7 +3468,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:06.685Z",
+                "last_reported": "2027-01-02T19:38:26.298Z",
                 "name": [
                     {
                         "language": "en",
@@ -3587,7 +3587,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:12.955Z",
+                "last_reported": "2027-01-02T19:38:31.985Z",
                 "name": [
                     {
                         "language": "en",
@@ -3706,7 +3706,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:37.39Z",
+                "last_reported": "2027-01-02T19:37:59.902Z",
                 "name": [
                     {
                         "language": "en",
@@ -3825,7 +3825,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:47.177Z",
+                "last_reported": "2027-01-02T19:38:58.074Z",
                 "name": [
                     {
                         "language": "en",
@@ -3944,7 +3944,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:17.01Z",
+                "last_reported": "2027-01-02T19:37:36.086Z",
                 "name": [
                     {
                         "language": "en",
@@ -4063,7 +4063,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:18.996Z",
+                "last_reported": "2027-01-02T19:37:39.692Z",
                 "name": [
                     {
                         "language": "en",
@@ -4182,7 +4182,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:16.157Z",
+                "last_reported": "2027-01-02T19:38:34.391Z",
                 "name": [
                     {
                         "language": "en",
@@ -4301,7 +4301,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:21.817Z",
+                "last_reported": "2027-01-02T19:37:40.694Z",
                 "name": [
                     {
                         "language": "en",
@@ -4320,9 +4320,9 @@
                         "text": "50 - SQN 411 L1 Norte"
                     }
                 ],
-                "num_docks_available": 0,
+                "num_docks_available": 1,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 11,
+                "num_vehicles_available": 10,
                 "num_vehicles_disabled": 0,
                 "post_code": "0000",
                 "rental_methods": [
@@ -4353,7 +4353,7 @@
                 "station_id": "50",
                 "vehicle_docks_available": [
                     {
-                        "count": 0,
+                        "count": 1,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -4383,7 +4383,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 11,
+                        "count": 10,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -4420,7 +4420,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:41.082Z",
+                "last_reported": "2027-01-02T19:36:56.461Z",
                 "name": [
                     {
                         "language": "en",
@@ -4539,7 +4539,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:58.399Z",
+                "last_reported": "2027-01-02T19:38:16.358Z",
                 "name": [
                     {
                         "language": "en",
@@ -4658,7 +4658,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:41.601Z",
+                "last_reported": "2027-01-02T19:37:59.092Z",
                 "name": [
                     {
                         "language": "en",
@@ -4777,7 +4777,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:35.184Z",
+                "last_reported": "2027-01-02T19:38:54.159Z",
                 "name": [
                     {
                         "language": "en",
@@ -4896,7 +4896,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:39.194Z",
+                "last_reported": "2027-01-02T19:37:58.092Z",
                 "name": [
                     {
                         "language": "en",
@@ -5015,7 +5015,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:12.174Z",
+                "last_reported": "2027-01-02T19:38:33.576Z",
                 "name": [
                     {
                         "language": "en",
@@ -5134,7 +5134,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:30.273Z",
+                "last_reported": "2027-01-02T19:37:48.688Z",
                 "name": [
                     {
                         "language": "en",
@@ -5253,7 +5253,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:29.274Z",
+                "last_reported": "2027-01-02T19:38:48.896Z",
                 "name": [
                     {
                         "language": "en",
@@ -5372,7 +5372,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:16.188Z",
+                "last_reported": "2027-01-02T19:38:35.094Z",
                 "name": [
                     {
                         "language": "en",
@@ -5491,7 +5491,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:26.744Z",
+                "last_reported": "2027-01-02T19:37:47.025Z",
                 "name": [
                     {
                         "language": "en",
@@ -5610,7 +5610,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:30.412Z",
+                "last_reported": "2027-01-02T19:38:50.037Z",
                 "name": [
                     {
                         "language": "en",
@@ -5729,7 +5729,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:16.366Z",
+                "last_reported": "2027-01-02T19:38:34.937Z",
                 "name": [
                     {
                         "language": "en",
@@ -5848,7 +5848,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:42.191Z",
+                "last_reported": "2027-01-02T19:37:00.263Z",
                 "name": [
                     {
                         "language": "en",
@@ -5967,7 +5967,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:43.938Z",
+                "last_reported": "2027-01-02T19:38:04.083Z",
                 "name": [
                     {
                         "language": "en",
@@ -6086,7 +6086,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:27.624Z",
+                "last_reported": "2027-01-02T19:37:47.502Z",
                 "name": [
                     {
                         "language": "en",
@@ -6205,7 +6205,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:22.631Z",
+                "last_reported": "2027-01-02T19:37:41.955Z",
                 "name": [
                     {
                         "language": "en",
@@ -6324,7 +6324,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:24:57.849Z",
+                "last_reported": "2027-01-02T19:37:09.323Z",
                 "name": [
                     {
                         "language": "en",
@@ -6443,7 +6443,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:25.249Z",
+                "last_reported": "2027-01-02T19:37:42.542Z",
                 "name": [
                     {
                         "language": "en",
@@ -6562,7 +6562,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:09.908Z",
+                "last_reported": "2027-01-02T19:37:28.868Z",
                 "name": [
                     {
                         "language": "en",
@@ -6681,7 +6681,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:16.379Z",
+                "last_reported": "2027-01-02T19:37:34.496Z",
                 "name": [
                     {
                         "language": "en",
@@ -6919,7 +6919,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:44.331Z",
+                "last_reported": "2027-01-02T19:37:02.258Z",
                 "name": [
                     {
                         "language": "en",
@@ -7038,7 +7038,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:06.154Z",
+                "last_reported": "2027-01-02T19:37:26.189Z",
                 "name": [
                     {
                         "language": "en",
@@ -7057,9 +7057,9 @@
                         "text": "2 - Pra\u00e7a CLDF"
                     }
                 ],
-                "num_docks_available": 4,
+                "num_docks_available": 7,
                 "num_docks_disabled": 0,
-                "num_vehicles_available": 7,
+                "num_vehicles_available": 4,
                 "num_vehicles_disabled": 0,
                 "post_code": "0000",
                 "rental_methods": [
@@ -7090,7 +7090,7 @@
                 "station_id": "72",
                 "vehicle_docks_available": [
                     {
-                        "count": 4,
+                        "count": 7,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -7120,7 +7120,7 @@
                 ],
                 "vehicle_types_available": [
                     {
-                        "count": 5,
+                        "count": 4,
                         "vehicle_type_id": "FIT"
                     },
                     {
@@ -7132,7 +7132,7 @@
                         "vehicle_type_id": "BATTLE"
                     },
                     {
-                        "count": 2,
+                        "count": 0,
                         "vehicle_type_id": "EFIT"
                     }
                 ],
@@ -7157,7 +7157,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:49.502Z",
+                "last_reported": "2027-01-02T19:37:10.227Z",
                 "name": [
                     {
                         "language": "en",
@@ -7276,7 +7276,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:25:49.019Z",
+                "last_reported": "2027-01-02T19:38:27.057Z",
                 "name": [
                     {
                         "language": "en",
@@ -7395,7 +7395,7 @@
                 "is_renting": true,
                 "is_returning": true,
                 "is_virtual_station": false,
-                "last_reported": "2027-01-02T19:26:50.361Z",
+                "last_reported": "2027-01-02T19:36:59.649Z",
                 "name": [
                     {
                         "language": "en",
@@ -7414,10 +7414,10 @@
                         "text": "55 - UniCEUB"
                     }
                 ],
-                "num_docks_available": 1,
+                "num_docks_available": 2,
                 "num_docks_disabled": 0,
                 "num_vehicles_available": 6,
-                "num_vehicles_disabled": 1,
+                "num_vehicles_disabled": 0,
                 "post_code": "70790-075",
                 "rental_methods": [
                     "key",
@@ -7447,7 +7447,7 @@
                 "station_id": "92",
                 "vehicle_docks_available": [
                     {
-                        "count": 1,
+                        "count": 2,
                         "vehicle_type_ids": [
                             "FIT",
                             "PEDALLA",
@@ -7500,13 +7500,13 @@
     ],
     "gbfs": {
         "station_information": {
-            "last_updated": "2027-01-02T19:27:00Z",
-            "ttl": 28,
+            "last_updated": "2027-01-02T19:39:12Z",
+            "ttl": 16,
             "version": "3.0"
         },
         "station_status": {
-            "last_updated": "2027-01-02T19:27:00Z",
-            "ttl": 28,
+            "last_updated": "2027-01-02T19:39:13Z",
+            "ttl": 15,
             "version": "3.0"
         }
     },
